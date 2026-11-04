@@ -3,4 +3,7 @@
 
     End Sub
 
+    Private Sub ButtonReset_Click()
+
+    End Sub
 End Class

@@ -6,4 +6,6 @@
     Private Sub ButtonSimpan_Click(sender As Object, e As EventArgs) Handles ButtonSImpan.Click
 
     End Sub
+
+
 End Class

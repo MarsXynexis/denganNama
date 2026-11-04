@@ -33,14 +33,14 @@ Partial Class Question
         TabControl = New TabControl()
         TabPagePendagogik = New TabPage()
         PanelPendagogik = New FlowLayoutPanel()
-        Panel1 = New Panel()
+        PanelQA1 = New Panel()
         LabelQA1 = New Label()
         RadioButton1 = New RadioButton()
         RadioButton3 = New RadioButton()
         RadioButton4 = New RadioButton()
         RadioButton5 = New RadioButton()
         RadioButton2 = New RadioButton()
-        Panel2 = New Panel()
+        PanelQA2 = New Panel()
         LabelQA2 = New Label()
         RadioButton6 = New RadioButton()
         RadioButton7 = New RadioButton()
@@ -53,12 +53,14 @@ Partial Class Question
         LabelHeader = New Label()
         ButtonSubmit = New Button()
         ButtonReset = New Button()
+        LabelSubtitle = New Label()
+        LabelTitle = New Label()
         MenuStrip1.SuspendLayout()
         TabControl.SuspendLayout()
         TabPagePendagogik.SuspendLayout()
         PanelPendagogik.SuspendLayout()
-        Panel1.SuspendLayout()
-        Panel2.SuspendLayout()
+        PanelQA1.SuspendLayout()
+        PanelQA2.SuspendLayout()
         SuspendLayout()
         ' 
         ' MenuStrip1
@@ -121,7 +123,7 @@ Partial Class Question
         TabControl.Controls.Add(TabPagePengetahuan)
         TabControl.Controls.Add(TabPageKepribadian)
         TabControl.Controls.Add(TabPageSosial)
-        TabControl.Location = New Point(12, 134)
+        TabControl.Location = New Point(12, 177)
         TabControl.Name = "TabControl"
         TabControl.SelectedIndex = 0
         TabControl.Size = New Size(758, 407)
@@ -142,8 +144,8 @@ Partial Class Question
         ' 
         PanelPendagogik.AllowDrop = True
         PanelPendagogik.AutoScroll = True
-        PanelPendagogik.Controls.Add(Panel1)
-        PanelPendagogik.Controls.Add(Panel2)
+        PanelPendagogik.Controls.Add(PanelQA1)
+        PanelPendagogik.Controls.Add(PanelQA2)
         PanelPendagogik.FlowDirection = FlowDirection.TopDown
         PanelPendagogik.Location = New Point(6, 6)
         PanelPendagogik.Name = "PanelPendagogik"
@@ -151,18 +153,18 @@ Partial Class Question
         PanelPendagogik.TabIndex = 0
         PanelPendagogik.WrapContents = False
         ' 
-        ' Panel1
+        ' PanelQA1
         ' 
-        Panel1.Controls.Add(LabelQA1)
-        Panel1.Controls.Add(RadioButton1)
-        Panel1.Controls.Add(RadioButton3)
-        Panel1.Controls.Add(RadioButton4)
-        Panel1.Controls.Add(RadioButton5)
-        Panel1.Controls.Add(RadioButton2)
-        Panel1.Location = New Point(3, 3)
-        Panel1.Name = "Panel1"
-        Panel1.Size = New Size(365, 196)
-        Panel1.TabIndex = 17
+        PanelQA1.Controls.Add(LabelQA1)
+        PanelQA1.Controls.Add(RadioButton1)
+        PanelQA1.Controls.Add(RadioButton3)
+        PanelQA1.Controls.Add(RadioButton4)
+        PanelQA1.Controls.Add(RadioButton5)
+        PanelQA1.Controls.Add(RadioButton2)
+        PanelQA1.Location = New Point(3, 3)
+        PanelQA1.Name = "PanelQA1"
+        PanelQA1.Size = New Size(709, 196)
+        PanelQA1.TabIndex = 17
         ' 
         ' LabelQA1
         ' 
@@ -228,18 +230,18 @@ Partial Class Question
         RadioButton2.Text = "2"
         RadioButton2.UseVisualStyleBackColor = True
         ' 
-        ' Panel2
+        ' PanelQA2
         ' 
-        Panel2.Controls.Add(LabelQA2)
-        Panel2.Controls.Add(RadioButton6)
-        Panel2.Controls.Add(RadioButton7)
-        Panel2.Controls.Add(RadioButton8)
-        Panel2.Controls.Add(RadioButton9)
-        Panel2.Controls.Add(RadioButton10)
-        Panel2.Location = New Point(3, 205)
-        Panel2.Name = "Panel2"
-        Panel2.Size = New Size(365, 196)
-        Panel2.TabIndex = 18
+        PanelQA2.Controls.Add(LabelQA2)
+        PanelQA2.Controls.Add(RadioButton6)
+        PanelQA2.Controls.Add(RadioButton7)
+        PanelQA2.Controls.Add(RadioButton8)
+        PanelQA2.Controls.Add(RadioButton9)
+        PanelQA2.Controls.Add(RadioButton10)
+        PanelQA2.Location = New Point(3, 205)
+        PanelQA2.Name = "PanelQA2"
+        PanelQA2.Size = New Size(709, 196)
+        PanelQA2.TabIndex = 18
         ' 
         ' LabelQA2
         ' 
@@ -338,7 +340,7 @@ Partial Class Question
         ' LabelHeader
         ' 
         LabelHeader.AutoSize = True
-        LabelHeader.Location = New Point(16, 71)
+        LabelHeader.Location = New Point(16, 105)
         LabelHeader.Name = "LabelHeader"
         LabelHeader.Size = New Size(255, 60)
         LabelHeader.TabIndex = 9
@@ -346,7 +348,7 @@ Partial Class Question
         ' 
         ' ButtonSubmit
         ' 
-        ButtonSubmit.Location = New Point(569, 561)
+        ButtonSubmit.Location = New Point(570, 609)
         ButtonSubmit.Name = "ButtonSubmit"
         ButtonSubmit.Size = New Size(197, 29)
         ButtonSubmit.TabIndex = 10
@@ -355,34 +357,56 @@ Partial Class Question
         ' 
         ' ButtonReset
         ' 
-        ButtonReset.Location = New Point(357, 561)
+        ButtonReset.Location = New Point(358, 609)
         ButtonReset.Name = "ButtonReset"
         ButtonReset.Size = New Size(197, 29)
         ButtonReset.TabIndex = 11
         ButtonReset.Text = "Reset"
         ButtonReset.UseVisualStyleBackColor = True
         ' 
+        ' LabelSubtitle
+        ' 
+        LabelSubtitle.AutoSize = True
+        LabelSubtitle.Font = New Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        LabelSubtitle.Location = New Point(20, 68)
+        LabelSubtitle.Name = "LabelSubtitle"
+        LabelSubtitle.Size = New Size(280, 20)
+        LabelSubtitle.TabIndex = 17
+        LabelSubtitle.Text = "Panel Penilaian Kinerja Pengajaran Dosen"
+        ' 
+        ' LabelTitle
+        ' 
+        LabelTitle.AutoSize = True
+        LabelTitle.Font = New Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        LabelTitle.Location = New Point(16, 37)
+        LabelTitle.Name = "LabelTitle"
+        LabelTitle.Size = New Size(593, 31)
+        LabelTitle.TabIndex = 16
+        LabelTitle.Text = "SISTEM EVALUASI DOSEN OLEH MAHASISWA (EDOM)"
+        ' 
         ' Question
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(782, 613)
+        ClientSize = New Size(782, 664)
+        Controls.Add(LabelSubtitle)
+        Controls.Add(LabelTitle)
         Controls.Add(ButtonReset)
         Controls.Add(ButtonSubmit)
         Controls.Add(LabelHeader)
         Controls.Add(TabControl)
         Controls.Add(MenuStrip1)
         Name = "Question"
-        Text = "Question"
+        Text = "Question - EDOM By Tandain"
         MenuStrip1.ResumeLayout(False)
         MenuStrip1.PerformLayout()
         TabControl.ResumeLayout(False)
         TabPagePendagogik.ResumeLayout(False)
         PanelPendagogik.ResumeLayout(False)
-        Panel1.ResumeLayout(False)
-        Panel1.PerformLayout()
-        Panel2.ResumeLayout(False)
-        Panel2.PerformLayout()
+        PanelQA1.ResumeLayout(False)
+        PanelQA1.PerformLayout()
+        PanelQA2.ResumeLayout(False)
+        PanelQA2.PerformLayout()
         ResumeLayout(False)
         PerformLayout()
     End Sub
@@ -408,8 +432,8 @@ Partial Class Question
     Friend WithEvents RadioButton3 As RadioButton
     Friend WithEvents RadioButton4 As RadioButton
     Friend WithEvents RadioButton5 As RadioButton
-    Friend WithEvents Panel1 As Panel
-    Friend WithEvents Panel2 As Panel
+    Friend WithEvents PanelQA1 As Panel
+    Friend WithEvents PanelQA2 As Panel
     Friend WithEvents LabelQA2 As Label
     Friend WithEvents RadioButton6 As RadioButton
     Friend WithEvents RadioButton7 As RadioButton
@@ -418,4 +442,6 @@ Partial Class Question
     Friend WithEvents RadioButton10 As RadioButton
     Friend WithEvents ButtonSubmit As Button
     Friend WithEvents ButtonReset As Button
+    Friend WithEvents LabelSubtitle As Label
+    Friend WithEvents LabelTitle As Label
 End Class

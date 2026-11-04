@@ -22,26 +22,17 @@ Partial Class AkunSaya
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        LabelEmail = New Label()
         ButtonSImpan = New Button()
-        Panel1 = New Panel()
+        Panel = New Panel()
+        LabelHeader = New Label()
         TextBoxKonfirPw = New TextBox()
         LabelKonfirmasiPw = New Label()
         TextBoxPwBaru = New TextBox()
         LabelPw = New Label()
-        TextBoxEmail = New TextBox()
-        LabelHeader = New Label()
-        Panel1.SuspendLayout()
+        LabelTitle = New Label()
+        LabelGantiPw = New Label()
+        Panel.SuspendLayout()
         SuspendLayout()
-        ' 
-        ' LabelEmail
-        ' 
-        LabelEmail.AutoSize = True
-        LabelEmail.Location = New Point(16, 131)
-        LabelEmail.Name = "LabelEmail"
-        LabelEmail.Size = New Size(49, 20)
-        LabelEmail.TabIndex = 5
-        LabelEmail.Text = "Email:"
         ' 
         ' ButtonSImpan
         ' 
@@ -52,20 +43,29 @@ Partial Class AkunSaya
         ButtonSImpan.Text = "Simpan"
         ButtonSImpan.UseVisualStyleBackColor = True
         ' 
-        ' Panel1
+        ' Panel
         ' 
-        Panel1.Controls.Add(LabelHeader)
-        Panel1.Controls.Add(LabelEmail)
-        Panel1.Controls.Add(TextBoxKonfirPw)
-        Panel1.Controls.Add(LabelKonfirmasiPw)
-        Panel1.Controls.Add(TextBoxPwBaru)
-        Panel1.Controls.Add(LabelPw)
-        Panel1.Controls.Add(TextBoxEmail)
-        Panel1.Controls.Add(ButtonSImpan)
-        Panel1.Location = New Point(12, 12)
-        Panel1.Name = "Panel1"
-        Panel1.Size = New Size(358, 409)
-        Panel1.TabIndex = 7
+        Panel.Controls.Add(LabelGantiPw)
+        Panel.Controls.Add(LabelTitle)
+        Panel.Controls.Add(LabelHeader)
+        Panel.Controls.Add(TextBoxKonfirPw)
+        Panel.Controls.Add(LabelKonfirmasiPw)
+        Panel.Controls.Add(TextBoxPwBaru)
+        Panel.Controls.Add(LabelPw)
+        Panel.Controls.Add(ButtonSImpan)
+        Panel.Location = New Point(12, 12)
+        Panel.Name = "Panel"
+        Panel.Size = New Size(358, 409)
+        Panel.TabIndex = 7
+        ' 
+        ' LabelHeader
+        ' 
+        LabelHeader.AutoSize = True
+        LabelHeader.Location = New Point(16, 54)
+        LabelHeader.Name = "LabelHeader"
+        LabelHeader.Size = New Size(291, 80)
+        LabelHeader.TabIndex = 13
+        LabelHeader.Text = "Nama: M. Abdul Raziq Siddiq" & vbCrLf & "Kelas: Teknik Informatika '25 - C" & vbCrLf & "NIM: 2507411052" & vbCrLf & "Email: m.abdul.raziq.siddiq.tik25@pnj.ac.id"
         ' 
         ' TextBoxKonfirPw
         ' 
@@ -99,41 +99,45 @@ Partial Class AkunSaya
         LabelPw.TabIndex = 9
         LabelPw.Text = "Password Baru:"
         ' 
-        ' TextBoxEmail
+        ' LabelTitle
         ' 
-        TextBoxEmail.Location = New Point(16, 163)
-        TextBoxEmail.Name = "TextBoxEmail"
-        TextBoxEmail.Size = New Size(330, 27)
-        TextBoxEmail.TabIndex = 8
+        LabelTitle.AutoSize = True
+        LabelTitle.Font = New Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        LabelTitle.Location = New Point(107, 11)
+        LabelTitle.Name = "LabelTitle"
+        LabelTitle.Size = New Size(141, 31)
+        LabelTitle.TabIndex = 15
+        LabelTitle.Text = "Detail Akun"
         ' 
-        ' LabelHeader
+        ' LabelGantiPw
         ' 
-        LabelHeader.AutoSize = True
-        LabelHeader.Location = New Point(16, 68)
-        LabelHeader.Name = "LabelHeader"
-        LabelHeader.Size = New Size(204, 40)
-        LabelHeader.TabIndex = 13
-        LabelHeader.Text = "Nama: M. Abdul Raziq Siddiq" & vbCrLf & "Kelas: TI - 3C"
+        LabelGantiPw.AutoSize = True
+        LabelGantiPw.Font = New Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        LabelGantiPw.Location = New Point(97, 159)
+        LabelGantiPw.Name = "LabelGantiPw"
+        LabelGantiPw.Size = New Size(151, 28)
+        LabelGantiPw.TabIndex = 16
+        LabelGantiPw.Text = "Ganti Password"
         ' 
         ' AkunSaya
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(382, 433)
-        Controls.Add(Panel1)
+        Controls.Add(Panel)
         Name = "AkunSaya"
-        Text = "Akun Saya"
-        Panel1.ResumeLayout(False)
-        Panel1.PerformLayout()
+        Text = "Akun Saya - EDOM By Tandain"
+        Panel.ResumeLayout(False)
+        Panel.PerformLayout()
         ResumeLayout(False)
     End Sub
-    Friend WithEvents LabelEmail As Label
     Friend WithEvents ButtonSImpan As Button
-    Friend WithEvents Panel1 As Panel
+    Friend WithEvents Panel As Panel
     Friend WithEvents TextBoxPwBaru As TextBox
     Friend WithEvents LabelPw As Label
-    Friend WithEvents TextBoxEmail As TextBox
     Friend WithEvents TextBoxKonfirPw As TextBox
     Friend WithEvents LabelKonfirmasiPw As Label
     Friend WithEvents LabelHeader As Label
+    Friend WithEvents LabelTitle As Label
+    Friend WithEvents LabelGantiPw As Label
 End Class

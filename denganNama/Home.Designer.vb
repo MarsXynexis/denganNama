@@ -26,7 +26,12 @@ Partial Class Home
         Dim ListViewItem2 As ListViewItem = New ListViewItem(New String() {"2", "Skeletonayla, S.Ke, L.E., T.On", "Skeletonigraf", "Sudah Diisi"}, -1)
         MenuStrip1 = New MenuStrip()
         FileToolStripMenuItem = New ToolStripMenuItem()
+        AkunSayaToolStripMenuItem = New ToolStripMenuItem()
+        LogOutToolStripMenuItem = New ToolStripMenuItem()
+        ExitToolStripMenuItem = New ToolStripMenuItem()
         AboutToolStripMenuItem = New ToolStripMenuItem()
+        PanduanToolStripMenuItem = New ToolStripMenuItem()
+        AboutToolStripMenuItem1 = New ToolStripMenuItem()
         Panel2 = New Panel()
         ListViewDosen = New ListView()
         No = New ColumnHeader()
@@ -39,11 +44,8 @@ Partial Class Home
         ButtonMulai = New Button()
         ButtonAkun = New Button()
         Panel1 = New Panel()
-        PanduanToolStripMenuItem = New ToolStripMenuItem()
-        AboutToolStripMenuItem1 = New ToolStripMenuItem()
-        AkunSayaToolStripMenuItem = New ToolStripMenuItem()
-        LogOutToolStripMenuItem = New ToolStripMenuItem()
-        ExitToolStripMenuItem = New ToolStripMenuItem()
+        LabelSubtitle = New Label()
+        LabelTitle = New Label()
         MenuStrip1.SuspendLayout()
         Panel2.SuspendLayout()
         Panel1.SuspendLayout()
@@ -55,7 +57,7 @@ Partial Class Home
         MenuStrip1.Items.AddRange(New ToolStripItem() {FileToolStripMenuItem, AboutToolStripMenuItem})
         MenuStrip1.Location = New Point(0, 0)
         MenuStrip1.Name = "MenuStrip1"
-        MenuStrip1.Size = New Size(622, 28)
+        MenuStrip1.Size = New Size(664, 28)
         MenuStrip1.TabIndex = 6
         MenuStrip1.Text = "MenuStrip1"
         ' 
@@ -66,6 +68,24 @@ Partial Class Home
         FileToolStripMenuItem.Size = New Size(46, 24)
         FileToolStripMenuItem.Text = "File"
         ' 
+        ' AkunSayaToolStripMenuItem
+        ' 
+        AkunSayaToolStripMenuItem.Name = "AkunSayaToolStripMenuItem"
+        AkunSayaToolStripMenuItem.Size = New Size(160, 26)
+        AkunSayaToolStripMenuItem.Text = "Akun Saya"
+        ' 
+        ' LogOutToolStripMenuItem
+        ' 
+        LogOutToolStripMenuItem.Name = "LogOutToolStripMenuItem"
+        LogOutToolStripMenuItem.Size = New Size(160, 26)
+        LogOutToolStripMenuItem.Text = "Log Out"
+        ' 
+        ' ExitToolStripMenuItem
+        ' 
+        ExitToolStripMenuItem.Name = "ExitToolStripMenuItem"
+        ExitToolStripMenuItem.Size = New Size(160, 26)
+        ExitToolStripMenuItem.Text = "Exit"
+        ' 
         ' AboutToolStripMenuItem
         ' 
         AboutToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {PanduanToolStripMenuItem, AboutToolStripMenuItem1})
@@ -73,12 +93,24 @@ Partial Class Home
         AboutToolStripMenuItem.Size = New Size(64, 24)
         AboutToolStripMenuItem.Text = "About"
         ' 
+        ' PanduanToolStripMenuItem
+        ' 
+        PanduanToolStripMenuItem.Name = "PanduanToolStripMenuItem"
+        PanduanToolStripMenuItem.Size = New Size(148, 26)
+        PanduanToolStripMenuItem.Text = "Panduan"
+        ' 
+        ' AboutToolStripMenuItem1
+        ' 
+        AboutToolStripMenuItem1.Name = "AboutToolStripMenuItem1"
+        AboutToolStripMenuItem1.Size = New Size(148, 26)
+        AboutToolStripMenuItem1.Text = "About"
+        ' 
         ' Panel2
         ' 
         Panel2.Controls.Add(ListViewDosen)
-        Panel2.Location = New Point(24, 174)
+        Panel2.Location = New Point(20, 200)
         Panel2.Name = "Panel2"
-        Panel2.Size = New Size(553, 287)
+        Panel2.Size = New Size(603, 287)
         Panel2.TabIndex = 7
         ' 
         ' ListViewDosen
@@ -90,7 +122,7 @@ Partial Class Home
         ListViewDosen.Items.AddRange(New ListViewItem() {ListViewItem1, ListViewItem2})
         ListViewDosen.Location = New Point(0, 0)
         ListViewDosen.Name = "ListViewDosen"
-        ListViewDosen.Size = New Size(553, 287)
+        ListViewDosen.Size = New Size(603, 287)
         ListViewDosen.TabIndex = 3
         ListViewDosen.UseCompatibleStateImageBehavior = False
         ListViewDosen.View = View.Details
@@ -119,25 +151,25 @@ Partial Class Home
         ' LabelHeader
         ' 
         LabelHeader.AutoSize = True
-        LabelHeader.Location = New Point(24, 71)
+        LabelHeader.Location = New Point(140, 80)
         LabelHeader.Name = "LabelHeader"
-        LabelHeader.Size = New Size(204, 40)
+        LabelHeader.Size = New Size(218, 60)
         LabelHeader.TabIndex = 0
-        LabelHeader.Text = "Nama: M. Abdul Raziq Siddiq" & vbCrLf & "Kelas: TI - 3C"
+        LabelHeader.Text = "Nama: M. Abdul Raziq Siddiq" & vbCrLf & "Kelas: Teknik Informatika '25 - C" & vbCrLf & "NIM: 2507411052" & vbCrLf
         ' 
         ' ComboBoxTahun
         ' 
         ComboBoxTahun.FormattingEnabled = True
         ComboBoxTahun.Items.AddRange(New Object() {"2026/2027 Ganjil", "2026/2067 Genap"})
-        ComboBoxTahun.Location = New Point(24, 140)
+        ComboBoxTahun.Location = New Point(20, 154)
         ComboBoxTahun.Name = "ComboBoxTahun"
-        ComboBoxTahun.Size = New Size(553, 28)
+        ComboBoxTahun.Size = New Size(603, 28)
         ComboBoxTahun.TabIndex = 2
         ComboBoxTahun.Text = "--Pilih Tahun Akademik--"
         ' 
         ' ButtonLogout
         ' 
-        ButtonLogout.Location = New Point(476, 99)
+        ButtonLogout.Location = New Point(20, 112)
         ButtonLogout.Name = "ButtonLogout"
         ButtonLogout.Size = New Size(101, 29)
         ButtonLogout.TabIndex = 5
@@ -146,16 +178,16 @@ Partial Class Home
         ' 
         ' ButtonMulai
         ' 
-        ButtonMulai.Location = New Point(24, 467)
+        ButtonMulai.Location = New Point(16, 493)
         ButtonMulai.Name = "ButtonMulai"
-        ButtonMulai.Size = New Size(553, 29)
+        ButtonMulai.Size = New Size(607, 29)
         ButtonMulai.TabIndex = 4
         ButtonMulai.Text = "Mulai Kuisioner"
         ButtonMulai.UseVisualStyleBackColor = True
         ' 
         ' ButtonAkun
         ' 
-        ButtonAkun.Location = New Point(476, 67)
+        ButtonAkun.Location = New Point(20, 80)
         ButtonAkun.Name = "ButtonAkun"
         ButtonAkun.Size = New Size(101, 29)
         ButtonAkun.TabIndex = 6
@@ -164,7 +196,9 @@ Partial Class Home
         ' 
         ' Panel1
         ' 
+        Panel1.Controls.Add(LabelSubtitle)
         Panel1.Controls.Add(ButtonAkun)
+        Panel1.Controls.Add(LabelTitle)
         Panel1.Controls.Add(ButtonMulai)
         Panel1.Controls.Add(ButtonLogout)
         Panel1.Controls.Add(ComboBoxTahun)
@@ -172,48 +206,38 @@ Partial Class Home
         Panel1.Controls.Add(Panel2)
         Panel1.Location = New Point(12, 31)
         Panel1.Name = "Panel1"
-        Panel1.Size = New Size(598, 510)
+        Panel1.Size = New Size(640, 537)
         Panel1.TabIndex = 7
         ' 
-        ' PanduanToolStripMenuItem
+        ' LabelSubtitle
         ' 
-        PanduanToolStripMenuItem.Name = "PanduanToolStripMenuItem"
-        PanduanToolStripMenuItem.Size = New Size(224, 26)
-        PanduanToolStripMenuItem.Text = "Panduan"
+        LabelSubtitle.AutoSize = True
+        LabelSubtitle.Font = New Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        LabelSubtitle.Location = New Point(20, 40)
+        LabelSubtitle.Name = "LabelSubtitle"
+        LabelSubtitle.Size = New Size(280, 20)
+        LabelSubtitle.TabIndex = 15
+        LabelSubtitle.Text = "Panel Penilaian Kinerja Pengajaran Dosen"
         ' 
-        ' AboutToolStripMenuItem1
+        ' LabelTitle
         ' 
-        AboutToolStripMenuItem1.Name = "AboutToolStripMenuItem1"
-        AboutToolStripMenuItem1.Size = New Size(224, 26)
-        AboutToolStripMenuItem1.Text = "About"
-        ' 
-        ' AkunSayaToolStripMenuItem
-        ' 
-        AkunSayaToolStripMenuItem.Name = "AkunSayaToolStripMenuItem"
-        AkunSayaToolStripMenuItem.Size = New Size(160, 26)
-        AkunSayaToolStripMenuItem.Text = "Akun Saya"
-        ' 
-        ' LogOutToolStripMenuItem
-        ' 
-        LogOutToolStripMenuItem.Name = "LogOutToolStripMenuItem"
-        LogOutToolStripMenuItem.Size = New Size(160, 26)
-        LogOutToolStripMenuItem.Text = "Log Out"
-        ' 
-        ' ExitToolStripMenuItem
-        ' 
-        ExitToolStripMenuItem.Name = "ExitToolStripMenuItem"
-        ExitToolStripMenuItem.Size = New Size(160, 26)
-        ExitToolStripMenuItem.Text = "Exit"
+        LabelTitle.AutoSize = True
+        LabelTitle.Font = New Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        LabelTitle.Location = New Point(16, 9)
+        LabelTitle.Name = "LabelTitle"
+        LabelTitle.Size = New Size(593, 31)
+        LabelTitle.TabIndex = 14
+        LabelTitle.Text = "SISTEM EVALUASI DOSEN OLEH MAHASISWA (EDOM)"
         ' 
         ' Home
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(622, 553)
+        ClientSize = New Size(664, 580)
         Controls.Add(MenuStrip1)
         Controls.Add(Panel1)
         Name = "Home"
-        Text = "Home"
+        Text = "Home - EDOM By Tandain"
         MenuStrip1.ResumeLayout(False)
         MenuStrip1.PerformLayout()
         Panel2.ResumeLayout(False)
@@ -242,4 +266,6 @@ Partial Class Home
     Friend WithEvents ExitToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents PanduanToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents AboutToolStripMenuItem1 As ToolStripMenuItem
+    Friend WithEvents LabelSubtitle As Label
+    Friend WithEvents LabelTitle As Label
 End Class
