@@ -53,9 +53,9 @@ Partial Class Login
         LabelEmail.AutoSize = True
         LabelEmail.Location = New Point(332, 158)
         LabelEmail.Name = "LabelEmail"
-        LabelEmail.Size = New Size(118, 20)
+        LabelEmail.Size = New Size(150, 20)
         LabelEmail.TabIndex = 1
-        LabelEmail.Text = "Email Pengguna:"
+        LabelEmail.Text = "NIM / NIP Pengguna: "
         ' 
         ' txtUsername
         ' 
