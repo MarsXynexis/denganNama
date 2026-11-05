@@ -22,12 +22,12 @@ Partial Class Admin
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim ListViewItem7 As ListViewItem = New ListViewItem(New String() {"1", "Ibra Setiawadiawan, N.Sp.,", "ibra@pnj.ac.id"}, -1)
-        Dim ListViewItem8 As ListViewItem = New ListViewItem(New String() {"2", "Skeletonayla, S.Ke, L.E., T.On", "nayla@pnj.ac.id"}, -1)
-        Dim ListViewItem9 As ListViewItem = New ListViewItem(New String() {"3", "M. Abdul Raziq Siddiq", "m.abdul.raziq.siddiq.tik25@pnj.ac.id"}, -1)
-        Dim ListViewItem10 As ListViewItem = New ListViewItem(New String() {"1", "Ibra Setiawadiawan, N.Sp.,", "Teknik Informatika - 98", "ibra@pnj.ac.id"}, -1)
-        Dim ListViewItem11 As ListViewItem = New ListViewItem(New String() {"2", "Skeletonayla, S.Ke, L.E., T.On", "Teknik Skeleton - 3C", "nayla@pnj.ac.id"}, -1)
-        Dim ListViewItem12 As ListViewItem = New ListViewItem(New String() {"3", "M. Abdul Raziq Siddiq", "Teknik Informatika - 1", "m.abdul.raziq.siddiq.tik25@pnj.ac.id"}, -1)
+        Dim ListViewItem7 As ListViewItem = New ListViewItem(New String() {"1", "198501152010121001", "Dr. Eng. Ir. Budi Santoso, M.Kom.", "Aktif"}, -1)
+        Dim ListViewItem8 As ListViewItem = New ListViewItem(New String() {"2", "198803202015042002", "Ir. Siti Rahmawati, M.T.", "Aktif"}, -1)
+        Dim ListViewItem9 As ListViewItem = New ListViewItem(New String() {"3", "199007122019031003", "Ferry Irwandi, S.Uki.", "Aktif"}, -1)
+        Dim ListViewItem10 As ListViewItem = New ListViewItem(New String() {"1", "2307411001", "Farhan Ibra Andhika", "TI - 3A", "Aktif"}, -1)
+        Dim ListViewItem11 As ListViewItem = New ListViewItem(New String() {"2", "2307411002", "M. Abdul Raziq Siddiq", "TI - 3A", "Aktif"}, -1)
+        Dim ListViewItem12 As ListViewItem = New ListViewItem(New String() {"3", "2307411003", "Nadhif Athallah", "TI - 3B", "Aktif"}, -1)
         MenuStrip1 = New MenuStrip()
         FileToolStripMenuItem = New ToolStripMenuItem()
         AkunSayaToolStripMenuItem = New ToolStripMenuItem()
@@ -57,12 +57,13 @@ Partial Class Admin
         ColumnHeader9 = New ColumnHeader()
         ColumnHeader10 = New ColumnHeader()
         TabPageKelas = New TabPage()
-        DataGridView1 = New DataGridView()
-        No = New DataGridViewTextBoxColumn()
-        Kelas = New DataGridViewTextBoxColumn()
-        Dosen_Pengampu = New DataGridViewTextBoxColumn()
-        Mata_Kuliah = New DataGridViewTextBoxColumn()
-        Tahun_Akademik = New DataGridViewTextBoxColumn()
+        ListViewKelas = New ListView()
+        colKelasNo = New ColumnHeader()
+        colKelasNama = New ColumnHeader()
+        colKelasProdi = New ColumnHeader()
+        colKelasAngkatan = New ColumnHeader()
+        colKelasTotalMhs = New ColumnHeader()
+        colKelasStatus = New ColumnHeader()
         Button6 = New Button()
         TextBox2 = New TextBox()
         GroupBox1 = New GroupBox()
@@ -98,7 +99,7 @@ Partial Class Admin
         TabPageDosen.SuspendLayout()
         PanelDosen.SuspendLayout()
         TabPageKelas.SuspendLayout()
-        CType(DataGridView1, ComponentModel.ISupportInitialize).BeginInit()
+        
         GroupBox1.SuspendLayout()
         TabPageMhs.SuspendLayout()
         PanelMhs.SuspendLayout()
@@ -325,22 +326,25 @@ Partial Class Admin
         ' 
         ' ColumnHeader7
         ' 
-        ColumnHeader7.Text = "Nama"
+        ColumnHeader7.Text = "NIP"
+        ColumnHeader7.Width = 160
         ColumnHeader7.Width = 200
         ' 
         ' ColumnHeader9
         ' 
-        ColumnHeader9.Text = "Email"
+        ColumnHeader9.Text = "Nama Dosen"
+        ColumnHeader9.Width = 280
         ColumnHeader9.Width = 240
         ' 
         ' ColumnHeader10
         ' 
-        ColumnHeader10.Text = "Login Terakhir"
+        ColumnHeader10.Text = "Status Akun"
+        ColumnHeader10.Width = 120
         ColumnHeader10.Width = 160
         ' 
         ' TabPageKelas
         ' 
-        TabPageKelas.Controls.Add(DataGridView1)
+        TabPageKelas.Controls.Add(ListViewKelas)
         TabPageKelas.Controls.Add(Button6)
         TabPageKelas.Controls.Add(TextBox2)
         TabPageKelas.Controls.Add(GroupBox1)
@@ -352,52 +356,48 @@ Partial Class Admin
         TabPageKelas.Text = "Daftar Kelas"
         TabPageKelas.UseVisualStyleBackColor = True
         ' 
-        ' DataGridView1
+        ' ListViewKelas
         ' 
-        DataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        DataGridView1.Columns.AddRange(New DataGridViewColumn() {No, Kelas, Dosen_Pengampu, Mata_Kuliah, Tahun_Akademik})
-        DataGridView1.Location = New Point(14, 244)
-        DataGridView1.Margin = New Padding(2, 2, 2, 2)
-        DataGridView1.Name = "DataGridView1"
-        DataGridView1.RowHeadersWidth = 62
-        DataGridView1.Size = New Size(995, 326)
-        DataGridView1.TabIndex = 3
+        ListViewKelas.Columns.AddRange(New ColumnHeader() {colKelasNo, colKelasNama, colKelasProdi, colKelasAngkatan, colKelasTotalMhs, colKelasStatus})
+        ListViewKelas.FullRowSelect = True
+        ListViewKelas.GridLines = True
+        ListViewKelas.Location = New Point(14, 244)
+        ListViewKelas.Margin = New Padding(2)
+        ListViewKelas.Name = "ListViewKelas"
+        ListViewKelas.Size = New Size(995, 326)
+        ListViewKelas.TabIndex = 3
+        ListViewKelas.UseCompatibleStateImageBehavior = False
+        ListViewKelas.View = View.Details
         ' 
-        ' No
+        ' colKelasNo
         ' 
-        No.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
-        No.FillWeight = 50F
-        No.HeaderText = "No"
-        No.MinimumWidth = 8
-        No.Name = "No"
+        colKelasNo.Text = "No"
+        colKelasNo.Width = 48
         ' 
-        ' Kelas
+        ' colKelasNama
         ' 
-        Kelas.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
-        Kelas.HeaderText = "Kelas"
-        Kelas.MinimumWidth = 8
-        Kelas.Name = "Kelas"
+        colKelasNama.Text = "Nama Kelas"
+        colKelasNama.Width = 140
         ' 
-        ' Dosen_Pengampu
+        ' colKelasProdi
         ' 
-        Dosen_Pengampu.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
-        Dosen_Pengampu.HeaderText = "Dosen_Pengampu"
-        Dosen_Pengampu.MinimumWidth = 8
-        Dosen_Pengampu.Name = "Dosen_Pengampu"
+        colKelasProdi.Text = "Program Studi"
+        colKelasProdi.Width = 300
         ' 
-        ' Mata_Kuliah
+        ' colKelasAngkatan
         ' 
-        Mata_Kuliah.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
-        Mata_Kuliah.HeaderText = "Mata_Kuliah"
-        Mata_Kuliah.MinimumWidth = 8
-        Mata_Kuliah.Name = "Mata_Kuliah"
+        colKelasAngkatan.Text = "Angkatan"
+        colKelasAngkatan.Width = 110
         ' 
-        ' Tahun_Akademik
+        ' colKelasTotalMhs
         ' 
-        Tahun_Akademik.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill
-        Tahun_Akademik.HeaderText = "Tahun_Akademik"
-        Tahun_Akademik.MinimumWidth = 8
-        Tahun_Akademik.Name = "Tahun_Akademik"
+        colKelasTotalMhs.Text = "Total Mahasiswa"
+        colKelasTotalMhs.Width = 140
+        ' 
+        ' colKelasStatus
+        ' 
+        colKelasStatus.Text = "Status"
+        colKelasStatus.Width = 100
         ' 
         ' Button6
         ' 
@@ -415,7 +415,7 @@ Partial Class Admin
         TextBox2.Margin = New Padding(2, 2, 2, 2)
         TextBox2.Multiline = True
         TextBox2.Name = "TextBox2"
-        TextBox2.PlaceholderText = "Cari Kelas / Dosen / Mata Kuliah"
+        TextBox2.PlaceholderText = "Cari Kelas / Program Studi / Angkatan"
         TextBox2.Size = New Size(891, 30)
         TextBox2.TabIndex = 1
         ' 
@@ -440,7 +440,7 @@ Partial Class Admin
         GroupBox1.Size = New Size(1002, 170)
         GroupBox1.TabIndex = 0
         GroupBox1.TabStop = False
-        GroupBox1.Text = "Input Mapping Kelas"
+        GroupBox1.Text = "Data Kelas"
         ' 
         ' Button5
         ' 
@@ -459,7 +459,7 @@ Partial Class Admin
         Button4.Name = "Button4"
         Button4.Size = New Size(136, 27)
         Button4.TabIndex = 10
-        Button4.Text = "Hapus Mapping"
+        Button4.Text = "Hapus"
         Button4.UseVisualStyleBackColor = True
         ' 
         ' Button3
@@ -469,7 +469,7 @@ Partial Class Admin
         Button3.Name = "Button3"
         Button3.Size = New Size(135, 27)
         Button3.TabIndex = 9
-        Button3.Text = "Update Mapping"
+        Button3.Text = "Update"
         Button3.UseVisualStyleBackColor = True
         ' 
         ' Button2
@@ -479,7 +479,7 @@ Partial Class Admin
         Button2.Name = "Button2"
         Button2.Size = New Size(140, 27)
         Button2.TabIndex = 8
-        Button2.Text = "Simpan Mapping"
+        Button2.Text = "Simpan"
         Button2.UseVisualStyleBackColor = True
         ' 
         ' TextBox1
@@ -525,7 +525,7 @@ Partial Class Admin
         Label4.Name = "Label4"
         Label4.Size = New Size(120, 20)
         Label4.TabIndex = 3
-        Label4.Text = "Tahun Akademik:"
+        Label4.Text = "Status:"
         ' 
         ' Label3
         ' 
@@ -535,7 +535,7 @@ Partial Class Admin
         Label3.Name = "Label3"
         Label3.Size = New Size(91, 20)
         Label3.TabIndex = 2
-        Label3.Text = "Mata Kuliah:"
+        Label3.Text = "Angkatan:"
         ' 
         ' Label2
         ' 
@@ -545,7 +545,7 @@ Partial Class Admin
         Label2.Name = "Label2"
         Label2.Size = New Size(130, 20)
         Label2.TabIndex = 1
-        Label2.Text = "Dosen pengampu:"
+        Label2.Text = "Program Studi:"
         ' 
         ' Label1
         ' 
@@ -555,7 +555,7 @@ Partial Class Admin
         Label1.Name = "Label1"
         Label1.Size = New Size(47, 20)
         Label1.TabIndex = 0
-        Label1.Text = "Kelas:"
+        Label1.Text = "Nama Kelas / Rombel:"
         ' 
         ' TabPageMhs
         ' 
@@ -656,22 +656,26 @@ Partial Class Admin
         ' 
         ' ColumnHeader2
         ' 
-        ColumnHeader2.Text = "Nama"
+        ColumnHeader2.Text = "NIM"
+        ColumnHeader2.Width = 140
         ColumnHeader2.Width = 200
         ' 
         ' ColumnHeader3
         ' 
-        ColumnHeader3.Text = "Kelas"
+        ColumnHeader3.Text = "Nama Mahasiswa"
+        ColumnHeader3.Width = 260
         ColumnHeader3.Width = 150
         ' 
         ' ColumnHeader4
         ' 
-        ColumnHeader4.Text = "Email"
+        ColumnHeader4.Text = "Kelas"
+        ColumnHeader4.Width = 120
         ColumnHeader4.Width = 240
         ' 
         ' ColumnHeader5
         ' 
-        ColumnHeader5.Text = "Login Terakhir"
+        ColumnHeader5.Text = "Status Akun"
+        ColumnHeader5.Width = 120
         ColumnHeader5.Width = 160
         ' 
         ' TabControl
@@ -715,7 +719,7 @@ Partial Class Admin
         PanelDosen.ResumeLayout(False)
         TabPageKelas.ResumeLayout(False)
         TabPageKelas.PerformLayout()
-        CType(DataGridView1, ComponentModel.ISupportInitialize).EndInit()
+        
         GroupBox1.ResumeLayout(False)
         GroupBox1.PerformLayout()
         TabPageMhs.ResumeLayout(False)
@@ -783,12 +787,13 @@ Partial Class Admin
     Friend WithEvents TextBox1 As TextBox
     Friend WithEvents ComboBox3 As ComboBox
     Friend WithEvents TextBox2 As TextBox
-    Friend WithEvents DataGridView1 As DataGridView
+    Friend WithEvents ListViewKelas As ListView
+    Friend WithEvents colKelasNo As ColumnHeader
+    Friend WithEvents colKelasNama As ColumnHeader
+    Friend WithEvents colKelasProdi As ColumnHeader
+    Friend WithEvents colKelasAngkatan As ColumnHeader
+    Friend WithEvents colKelasTotalMhs As ColumnHeader
+    Friend WithEvents colKelasStatus As ColumnHeader
     Friend WithEvents Button6 As Button
     Friend WithEvents MySqlCommand1 As MySql.Data.MySqlClient.MySqlCommand
-    Friend WithEvents No As DataGridViewTextBoxColumn
-    Friend WithEvents Kelas As DataGridViewTextBoxColumn
-    Friend WithEvents Dosen_Pengampu As DataGridViewTextBoxColumn
-    Friend WithEvents Mata_Kuliah As DataGridViewTextBoxColumn
-    Friend WithEvents Tahun_Akademik As DataGridViewTextBoxColumn
 End Class
