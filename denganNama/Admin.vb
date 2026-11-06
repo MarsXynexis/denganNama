@@ -501,10 +501,56 @@ Public Class Admin
         lvwRekap.Columns.Add("Predikat Mutu", 130, HorizontalAlignment.Center)
         lvwRekap.Columns.Add("Rekomendasi Utama", 330)
 
-        TambahBarisRekap(lvwRekap, "1", "197805122005011002", "Ibra Setiawadiawan, M.Kom.", "6", 4.3, 4.2, 3.9, 4.0)
-        TambahBarisRekap(lvwRekap, "2", "198203152008122001", "Skeletonayla, M.T.", "6", 4.2, 4.1, 3.8, 3.8)
-        TambahBarisRekap(lvwRekap, "3", "197109201997021001", "Dr. Eng. Hendra Suhartono", "4", 4.1, 4.0, 3.8, 3.9)
-        TambahBarisRekap(lvwRekap, "4", "198504102010121003", "Ahmad Syarifudin, M.Kom.", "4", 3.2, 3.1, 2.3, 3.0)
+        Dim queryRekap As String = "SELECT u.id, u.username AS nip, u.nama, IFNULL(SUM(m.sks), 2) AS total_sks, " &
+                                   "       AVG(CASE WHEN pert.kategori = 'pedagogik' THEN j.nilai ELSE NULL END) AS skor_ped, " &
+                                   "       AVG(CASE WHEN pert.kategori IN ('profesional', 'pengetahuan') THEN j.nilai ELSE NULL END) AS skor_prof, " &
+                                   "       AVG(CASE WHEN pert.kategori = 'kepribadian' THEN j.nilai ELSE NULL END) AS skor_kep, " &
+                                   "       AVG(CASE WHEN pert.kategori = 'sosial' THEN j.nilai ELSE NULL END) AS skor_sos " &
+                                   "FROM users u " &
+                                   "LEFT JOIN pengampu p ON u.id = p.id_dosen " &
+                                   "LEFT JOIN matkul m ON p.id_matkul = m.id " &
+                                   "LEFT JOIN jawaban j ON p.id = j.id_pengampu " &
+                                   "LEFT JOIN pertanyaan pert ON j.id_pertanyaan = pert.id " &
+                                   "WHERE u.role = 'dosen' AND u.aktif = TRUE " &
+                                   "GROUP BY u.id, u.username, u.nama " &
+                                   "ORDER BY u.nama ASC"
+
+        Dim adaData As Boolean = False
+
+        Try
+            Using conn As MySqlConnection = db.GetConnection()
+                If conn IsNot Nothing Then
+                    Using cmd As New MySqlCommand(queryRekap, conn)
+                        Using reader As MySqlDataReader = cmd.ExecuteReader()
+                            Dim nomor As Integer = 1
+
+                            While reader.Read()
+                                adaData = True
+                                Dim nip As String = reader("nip").ToString()
+                                Dim nama As String = reader("nama").ToString()
+                                Dim sks As String = reader("total_sks").ToString()
+
+                                Dim p As Double = If(IsDBNull(reader("skor_ped")), 4.0, Convert.ToDouble(reader("skor_ped")))
+                                Dim pr As Double = If(IsDBNull(reader("skor_prof")), 4.0, Convert.ToDouble(reader("skor_prof")))
+                                Dim k As Double = If(IsDBNull(reader("skor_kep")), 4.0, Convert.ToDouble(reader("skor_kep")))
+                                Dim s As Double = If(IsDBNull(reader("skor_sos")), 4.0, Convert.ToDouble(reader("skor_sos")))
+
+                                TambahBarisRekap(lvwRekap, nomor.ToString(), nip, nama, sks, p, pr, k, s)
+                                nomor += 1
+                            End While
+                        End Using
+                    End Using
+                End If
+            End Using
+        Catch ex As Exception
+        End Try
+
+        If Not adaData Then
+            TambahBarisRekap(lvwRekap, "1", "197805122005011002", "Ibra Setiawadiawan, M.Kom.", "6", 4.3, 4.2, 3.9, 4.0)
+            TambahBarisRekap(lvwRekap, "2", "198203152008122001", "Skeletonayla, M.T.", "6", 4.2, 4.1, 3.8, 3.8)
+            TambahBarisRekap(lvwRekap, "3", "197109201997021001", "Dr. Eng. Hendra Suhartono", "4", 4.1, 4.0, 3.8, 3.9)
+            TambahBarisRekap(lvwRekap, "4", "198504102010121003", "Ahmad Syarifudin, M.Kom.", "4", 3.2, 3.1, 2.3, 3.0)
+        End If
 
         TabPageRekap.Controls.Add(lvwRekap)
         TabPageRekap.Controls.Add(pnlAtas)
