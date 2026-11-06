@@ -60,7 +60,7 @@ Public Class Home
     Private Sub MuatPeriodeAkademik()
         ComboBoxTahun.Items.Clear()
 
-        Dim query As String = "SELECT id, tahun_ajaran, semester, status FROM periode_edom ORDER BY id DESC"
+        Dim query As String = "SELECT id, tahun_ajaran, semester, status_aktif AS status FROM periode_edom ORDER BY id DESC"
         Dim indexAktif As Integer = -1
 
         Try
@@ -69,11 +69,14 @@ Public Class Home
                     Using cmd As New MySqlCommand(query, conn)
                         Using reader As MySqlDataReader = cmd.ExecuteReader()
                             While reader.Read()
+                                Dim statusStr As String = reader("status").ToString()
+                                Dim statusLabel As String = If(statusStr = "1" OrElse statusStr.ToLower() = "aktif" OrElse statusStr.ToLower() = "true", "aktif", "draft")
+
                                 Dim item As New PeriodeItem(
                                     Convert.ToInt32(reader("id")),
                                     reader("tahun_ajaran").ToString(),
                                     reader("semester").ToString(),
-                                    reader("status").ToString()
+                                    statusLabel
                                 )
 
                                 Dim idx As Integer = ComboBoxTahun.Items.Add(item)
@@ -111,7 +114,7 @@ Public Class Home
         Dim idMahasiswa As Integer = UserSession.Id
 
         Dim query As String = "SELECT p.id AS id_pengampu, d.nama AS nama_dosen, m.nama_matkul, " &
-                              "       (SELECT pk.status FROM pengisian_kuesioner pk WHERE pk.id_pengampu = p.id AND pk.id_mahasiswa = @id_mahasiswa LIMIT 1) AS status_kuesioner " &
+                              "       (SELECT pk.id FROM pengisian_kuesioner pk WHERE pk.id_pengampu = p.id AND pk.id_mahasiswa = @id_mahasiswa LIMIT 1) AS id_pengisian " &
                               "FROM pengampu p " &
                               "JOIN users d ON p.id_dosen = d.id " &
                               "JOIN matkul m ON p.id_matkul = m.id " &
@@ -135,7 +138,7 @@ Public Class Home
                                 item.SubItems.Add(reader("nama_dosen").ToString())
                                 item.SubItems.Add(reader("nama_matkul").ToString())
 
-                                Dim statusPengisian As String = If(Not IsDBNull(reader("status_kuesioner")) AndAlso reader("status_kuesioner").ToString().ToLower() = "submitted", "Sudah Diisi", "Belum Diisi")
+                                Dim statusPengisian As String = If(Not IsDBNull(reader("id_pengisian")), "Sudah Diisi", "Belum Diisi")
                                 item.SubItems.Add(statusPengisian)
 
                                 ListViewDosen.Items.Add(item)

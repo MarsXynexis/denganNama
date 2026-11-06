@@ -53,7 +53,7 @@ Public Class Dosen
     Private Sub MuatPeriodeAkademik()
         ComboBoxSemester.Items.Clear()
 
-        Dim query As String = "SELECT id, tahun_ajaran, semester, status FROM periode_edom ORDER BY id DESC"
+        Dim query As String = "SELECT id, tahun_ajaran, semester, status_aktif AS status FROM periode_edom ORDER BY id DESC"
         Dim indexAktif As Integer = -1
 
         Try
@@ -62,11 +62,14 @@ Public Class Dosen
                     Using cmd As New MySqlCommand(query, conn)
                         Using reader As MySqlDataReader = cmd.ExecuteReader()
                             While reader.Read()
+                                Dim statusStr As String = reader("status").ToString()
+                                Dim statusLabel As String = If(statusStr = "1" OrElse statusStr.ToLower() = "aktif" OrElse statusStr.ToLower() = "true", "aktif", "draft")
+
                                 Dim item As New PeriodeItem(
                                     Convert.ToInt32(reader("id")),
                                     reader("tahun_ajaran").ToString(),
                                     reader("semester").ToString(),
-                                    reader("status").ToString()
+                                    statusLabel
                                 )
 
                                 Dim idx As Integer = ComboBoxSemester.Items.Add(item)
@@ -149,10 +152,9 @@ Public Class Dosen
         Dim sos As Double = 0.0
         Dim adaData As Boolean = False
 
-        Dim queryAvg As String = "SELECT pert.kategori, AVG(j.skor) AS rata_skor " &
+        Dim queryAvg As String = "SELECT pert.kategori, AVG(j.nilai) AS rata_skor " &
                                  "FROM jawaban j " &
-                                 "JOIN pengisian_kuesioner pk ON j.id_pengisian = pk.id " &
-                                 "JOIN pengampu p ON pk.id_pengampu = p.id " &
+                                 "JOIN pengampu p ON j.id_pengampu = p.id " &
                                  "JOIN pertanyaan pert ON j.id_pertanyaan = pert.id " &
                                  "WHERE p.id_dosen = @id_dosen " &
                                  "  AND (@id_periode = 0 OR p.id_periode = @id_periode) " &
@@ -216,15 +218,14 @@ Public Class Dosen
         ListViewDetail.Items.Clear()
 
         Dim queryDetail As String = "SELECT p.id, m.nama_matkul, m.sks, CONCAT('TI - ', k.rombel) AS nama_kelas, " &
-                                    "       AVG(CASE WHEN pert.kategori = 'pedagogik' THEN j.skor ELSE NULL END) AS skor_ped, " &
-                                    "       AVG(CASE WHEN pert.kategori IN ('profesional', 'pengetahuan') THEN j.skor ELSE NULL END) AS skor_prof, " &
-                                    "       AVG(CASE WHEN pert.kategori = 'kepribadian' THEN j.skor ELSE NULL END) AS skor_kep, " &
-                                    "       AVG(CASE WHEN pert.kategori = 'sosial' THEN j.skor ELSE NULL END) AS skor_sos " &
+                                    "       AVG(CASE WHEN pert.kategori = 'pedagogik' THEN j.nilai ELSE NULL END) AS skor_ped, " &
+                                    "       AVG(CASE WHEN pert.kategori IN ('profesional', 'pengetahuan') THEN j.nilai ELSE NULL END) AS skor_prof, " &
+                                    "       AVG(CASE WHEN pert.kategori = 'kepribadian' THEN j.nilai ELSE NULL END) AS skor_kep, " &
+                                    "       AVG(CASE WHEN pert.kategori = 'sosial' THEN j.nilai ELSE NULL END) AS skor_sos " &
                                     "FROM pengampu p " &
                                     "JOIN matkul m ON p.id_matkul = m.id " &
                                     "JOIN kelas k ON p.id_kelas = k.id " &
-                                    "LEFT JOIN pengisian_kuesioner pk ON p.id = pk.id_pengampu " &
-                                    "LEFT JOIN jawaban j ON pk.id = j.id_pengisian " &
+                                    "LEFT JOIN jawaban j ON p.id = j.id_pengampu " &
                                     "LEFT JOIN pertanyaan pert ON j.id_pertanyaan = pert.id " &
                                     "WHERE p.id_dosen = @id_dosen " &
                                     "  AND (@id_periode = 0 OR p.id_periode = @id_periode) " &

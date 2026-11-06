@@ -96,21 +96,24 @@ Public Class Question
     Private Sub MuatDaftarPertanyaan()
         daftarPertanyaan.Clear()
 
-        Dim query As String = "SELECT id, kategori, nomor_urut, teks_pertanyaan FROM pertanyaan WHERE aktif = TRUE ORDER BY kategori ASC, nomor_urut ASC"
+        Dim query As String = "SELECT id, kategori, pertanyaan AS teks_pertanyaan FROM pertanyaan WHERE aktif = TRUE ORDER BY kategori ASC, id ASC"
 
         Try
             Using conn As MySqlConnection = db.GetConnection()
                 If conn IsNot Nothing Then
                     Using cmd As New MySqlCommand(query, conn)
                         Using reader As MySqlDataReader = cmd.ExecuteReader()
+                            Dim noUrut As Integer = 1
+
                             While reader.Read()
                                 Dim item As New ItemPertanyaan(
                                     Convert.ToInt32(reader("id")),
                                     reader("kategori").ToString().ToLower(),
-                                    Convert.ToInt32(reader("nomor_urut")),
+                                    noUrut,
                                     reader("teks_pertanyaan").ToString()
                                 )
                                 daftarPertanyaan.Add(item)
+                                noUrut += 1
                             End While
                         End Using
                     End Using
@@ -309,23 +312,21 @@ Public Class Question
 
                 Using trans As MySqlTransaction = conn.BeginTransaction()
                     Try
-                        Dim queryInsertPengisian As String = "INSERT INTO pengisian_kuesioner (id_mahasiswa, id_pengampu, status, submitted_at) VALUES (@mhs, @pengampu, 'submitted', NOW())"
-                        Dim idPengisian As Long = 0
+                        Dim queryInsertPengisian As String = "INSERT INTO pengisian_kuesioner (id_pengampu, id_mahasiswa, tanggal_isi) VALUES (@pengampu, @mhs, CURDATE())"
 
                         Using cmdPengisian As New MySqlCommand(queryInsertPengisian, conn, trans)
-                            cmdPengisian.Parameters.AddWithValue("@mhs", idMahasiswa)
                             cmdPengisian.Parameters.AddWithValue("@pengampu", idPengampu)
+                            cmdPengisian.Parameters.AddWithValue("@mhs", idMahasiswa)
                             cmdPengisian.ExecuteNonQuery()
-                            idPengisian = cmdPengisian.LastInsertedId
                         End Using
 
-                        Dim queryInsertJawaban As String = "INSERT INTO jawaban (id_pengisian, id_pertanyaan, skor, created_at) VALUES (@pengisian, @pertanyaan, @skor, NOW())"
+                        Dim queryInsertJawaban As String = "INSERT INTO jawaban (id_pengampu, id_pertanyaan, nilai) VALUES (@pengampu, @pertanyaan, @nilai)"
 
                         For Each item In daftarPertanyaan
                             Using cmdJawaban As New MySqlCommand(queryInsertJawaban, conn, trans)
-                                cmdJawaban.Parameters.AddWithValue("@pengisian", idPengisian)
+                                cmdJawaban.Parameters.AddWithValue("@pengampu", idPengampu)
                                 cmdJawaban.Parameters.AddWithValue("@pertanyaan", item.Id)
-                                cmdJawaban.Parameters.AddWithValue("@skor", item.Skor)
+                                cmdJawaban.Parameters.AddWithValue("@nilai", item.Skor)
                                 cmdJawaban.ExecuteNonQuery()
                             End Using
                         Next
