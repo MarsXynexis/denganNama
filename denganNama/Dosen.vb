@@ -309,8 +309,6 @@ Public Class Dosen
     Private Sub ButtonLogout_Click(sender As Object, e As EventArgs) Handles ButtonLogout.Click, LogOutToolStripMenuItem.Click
         UserSession.Clear()
 
-        Dim formLogin As New Login()
-        formLogin.Show()
         Me.Close()
     End Sub
 
