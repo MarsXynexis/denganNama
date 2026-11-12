@@ -33,20 +33,6 @@ Partial Class Question
         TabControl = New TabControl()
         TabPagePendagogik = New TabPage()
         PanelPendagogik = New FlowLayoutPanel()
-        PanelQA1 = New Panel()
-        LabelQA1 = New Label()
-        RadioButton1 = New RadioButton()
-        RadioButton3 = New RadioButton()
-        RadioButton4 = New RadioButton()
-        RadioButton5 = New RadioButton()
-        RadioButton2 = New RadioButton()
-        PanelQA2 = New Panel()
-        LabelQA2 = New Label()
-        RadioButton6 = New RadioButton()
-        RadioButton7 = New RadioButton()
-        RadioButton8 = New RadioButton()
-        RadioButton9 = New RadioButton()
-        RadioButton10 = New RadioButton()
         TabPagePengetahuan = New TabPage()
         TabPageKepribadian = New TabPage()
         TabPageSosial = New TabPage()
@@ -59,8 +45,6 @@ Partial Class Question
         TabControl.SuspendLayout()
         TabPagePendagogik.SuspendLayout()
         PanelPendagogik.SuspendLayout()
-        PanelQA1.SuspendLayout()
-        PanelQA2.SuspendLayout()
         SuspendLayout()
         ' 
         ' MenuStrip1
@@ -142,170 +126,14 @@ Partial Class Question
         ' 
         ' PanelPendagogik
         ' 
-        PanelPendagogik.AllowDrop = True
         PanelPendagogik.AutoScroll = True
-        PanelPendagogik.Controls.Add(PanelQA1)
-        PanelPendagogik.Controls.Add(PanelQA2)
+        PanelPendagogik.Dock = DockStyle.Fill
         PanelPendagogik.FlowDirection = FlowDirection.TopDown
-        PanelPendagogik.Location = New Point(6, 6)
+        PanelPendagogik.Location = New Point(3, 3)
         PanelPendagogik.Name = "PanelPendagogik"
-        PanelPendagogik.Size = New Size(738, 362)
+        PanelPendagogik.Size = New Size(744, 368)
         PanelPendagogik.TabIndex = 0
         PanelPendagogik.WrapContents = False
-        ' 
-        ' PanelQA1
-        ' 
-        PanelQA1.Controls.Add(LabelQA1)
-        PanelQA1.Controls.Add(RadioButton1)
-        PanelQA1.Controls.Add(RadioButton3)
-        PanelQA1.Controls.Add(RadioButton4)
-        PanelQA1.Controls.Add(RadioButton5)
-        PanelQA1.Controls.Add(RadioButton2)
-        PanelQA1.Location = New Point(3, 3)
-        PanelQA1.Name = "PanelQA1"
-        PanelQA1.Size = New Size(709, 196)
-        PanelQA1.TabIndex = 17
-        ' 
-        ' LabelQA1
-        ' 
-        LabelQA1.AutoSize = True
-        LabelQA1.Location = New Point(3, 12)
-        LabelQA1.Name = "LabelQA1"
-        LabelQA1.Size = New Size(272, 20)
-        LabelQA1.TabIndex = 10
-        LabelQA1.Text = "1. Penguasaan materi kuliah oleh dosen:"
-        ' 
-        ' RadioButton1
-        ' 
-        RadioButton1.AutoSize = True
-        RadioButton1.Location = New Point(3, 45)
-        RadioButton1.Name = "RadioButton1"
-        RadioButton1.Size = New Size(38, 24)
-        RadioButton1.TabIndex = 11
-        RadioButton1.TabStop = True
-        RadioButton1.Text = "1"
-        RadioButton1.UseVisualStyleBackColor = True
-        ' 
-        ' RadioButton3
-        ' 
-        RadioButton3.AutoSize = True
-        RadioButton3.Location = New Point(3, 105)
-        RadioButton3.Name = "RadioButton3"
-        RadioButton3.Size = New Size(38, 24)
-        RadioButton3.TabIndex = 13
-        RadioButton3.TabStop = True
-        RadioButton3.Text = "3"
-        RadioButton3.UseVisualStyleBackColor = True
-        ' 
-        ' RadioButton4
-        ' 
-        RadioButton4.AutoSize = True
-        RadioButton4.Location = New Point(3, 135)
-        RadioButton4.Name = "RadioButton4"
-        RadioButton4.Size = New Size(38, 24)
-        RadioButton4.TabIndex = 14
-        RadioButton4.TabStop = True
-        RadioButton4.Text = "4"
-        RadioButton4.UseVisualStyleBackColor = True
-        ' 
-        ' RadioButton5
-        ' 
-        RadioButton5.AutoSize = True
-        RadioButton5.Location = New Point(3, 165)
-        RadioButton5.Name = "RadioButton5"
-        RadioButton5.Size = New Size(38, 24)
-        RadioButton5.TabIndex = 15
-        RadioButton5.TabStop = True
-        RadioButton5.Text = "5"
-        RadioButton5.UseVisualStyleBackColor = True
-        ' 
-        ' RadioButton2
-        ' 
-        RadioButton2.AutoSize = True
-        RadioButton2.Location = New Point(3, 75)
-        RadioButton2.Name = "RadioButton2"
-        RadioButton2.Size = New Size(38, 24)
-        RadioButton2.TabIndex = 12
-        RadioButton2.TabStop = True
-        RadioButton2.Text = "2"
-        RadioButton2.UseVisualStyleBackColor = True
-        ' 
-        ' PanelQA2
-        ' 
-        PanelQA2.Controls.Add(LabelQA2)
-        PanelQA2.Controls.Add(RadioButton6)
-        PanelQA2.Controls.Add(RadioButton7)
-        PanelQA2.Controls.Add(RadioButton8)
-        PanelQA2.Controls.Add(RadioButton9)
-        PanelQA2.Controls.Add(RadioButton10)
-        PanelQA2.Location = New Point(3, 205)
-        PanelQA2.Name = "PanelQA2"
-        PanelQA2.Size = New Size(709, 196)
-        PanelQA2.TabIndex = 18
-        ' 
-        ' LabelQA2
-        ' 
-        LabelQA2.AutoSize = True
-        LabelQA2.Location = New Point(3, 12)
-        LabelQA2.Name = "LabelQA2"
-        LabelQA2.Size = New Size(272, 20)
-        LabelQA2.TabIndex = 10
-        LabelQA2.Text = "2. Penguasaan materi kuliah oleh dosen:"
-        ' 
-        ' RadioButton6
-        ' 
-        RadioButton6.AutoSize = True
-        RadioButton6.Location = New Point(3, 45)
-        RadioButton6.Name = "RadioButton6"
-        RadioButton6.Size = New Size(38, 24)
-        RadioButton6.TabIndex = 11
-        RadioButton6.TabStop = True
-        RadioButton6.Text = "1"
-        RadioButton6.UseVisualStyleBackColor = True
-        ' 
-        ' RadioButton7
-        ' 
-        RadioButton7.AutoSize = True
-        RadioButton7.Location = New Point(3, 105)
-        RadioButton7.Name = "RadioButton7"
-        RadioButton7.Size = New Size(38, 24)
-        RadioButton7.TabIndex = 13
-        RadioButton7.TabStop = True
-        RadioButton7.Text = "3"
-        RadioButton7.UseVisualStyleBackColor = True
-        ' 
-        ' RadioButton8
-        ' 
-        RadioButton8.AutoSize = True
-        RadioButton8.Location = New Point(3, 135)
-        RadioButton8.Name = "RadioButton8"
-        RadioButton8.Size = New Size(38, 24)
-        RadioButton8.TabIndex = 14
-        RadioButton8.TabStop = True
-        RadioButton8.Text = "4"
-        RadioButton8.UseVisualStyleBackColor = True
-        ' 
-        ' RadioButton9
-        ' 
-        RadioButton9.AutoSize = True
-        RadioButton9.Location = New Point(3, 165)
-        RadioButton9.Name = "RadioButton9"
-        RadioButton9.Size = New Size(38, 24)
-        RadioButton9.TabIndex = 15
-        RadioButton9.TabStop = True
-        RadioButton9.Text = "5"
-        RadioButton9.UseVisualStyleBackColor = True
-        ' 
-        ' RadioButton10
-        ' 
-        RadioButton10.AutoSize = True
-        RadioButton10.Location = New Point(3, 75)
-        RadioButton10.Name = "RadioButton10"
-        RadioButton10.Size = New Size(38, 24)
-        RadioButton10.TabIndex = 12
-        RadioButton10.TabStop = True
-        RadioButton10.Text = "2"
-        RadioButton10.UseVisualStyleBackColor = True
         ' 
         ' TabPagePengetahuan
         ' 
@@ -344,7 +172,7 @@ Partial Class Question
         LabelHeader.Name = "LabelHeader"
         LabelHeader.Size = New Size(255, 60)
         LabelHeader.TabIndex = 9
-        LabelHeader.Text = "Nama Dosen: Ibra Setiadiawian, N.Sp" & vbCrLf & "Mata Kuliah: Algoritma Jacobi" & vbCrLf & "Tahun Ajaran : 2026/2027 Ganjil" & vbCrLf
+        LabelHeader.Text = "Nama Dosen: -" & vbCrLf & "Mata Kuliah: -" & vbCrLf & "Periode: -" & vbCrLf
         ' 
         ' ButtonSubmit
         ' 
@@ -403,10 +231,6 @@ Partial Class Question
         TabControl.ResumeLayout(False)
         TabPagePendagogik.ResumeLayout(False)
         PanelPendagogik.ResumeLayout(False)
-        PanelQA1.ResumeLayout(False)
-        PanelQA1.PerformLayout()
-        PanelQA2.ResumeLayout(False)
-        PanelQA2.PerformLayout()
         ResumeLayout(False)
         PerformLayout()
     End Sub
@@ -426,20 +250,6 @@ Partial Class Question
     Friend WithEvents TabPageKepribadian As TabPage
     Friend WithEvents TabPageSosial As TabPage
     Friend WithEvents PanelPendagogik As FlowLayoutPanel
-    Friend WithEvents LabelQA1 As Label
-    Friend WithEvents RadioButton1 As RadioButton
-    Friend WithEvents RadioButton2 As RadioButton
-    Friend WithEvents RadioButton3 As RadioButton
-    Friend WithEvents RadioButton4 As RadioButton
-    Friend WithEvents RadioButton5 As RadioButton
-    Friend WithEvents PanelQA1 As Panel
-    Friend WithEvents PanelQA2 As Panel
-    Friend WithEvents LabelQA2 As Label
-    Friend WithEvents RadioButton6 As RadioButton
-    Friend WithEvents RadioButton7 As RadioButton
-    Friend WithEvents RadioButton8 As RadioButton
-    Friend WithEvents RadioButton9 As RadioButton
-    Friend WithEvents RadioButton10 As RadioButton
     Friend WithEvents ButtonSubmit As Button
     Friend WithEvents ButtonReset As Button
     Friend WithEvents LabelSubtitle As Label

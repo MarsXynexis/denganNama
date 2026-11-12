@@ -65,7 +65,7 @@ Partial Class AkunSaya
         LabelHeader.Name = "LabelHeader"
         LabelHeader.Size = New Size(291, 80)
         LabelHeader.TabIndex = 13
-        LabelHeader.Text = "Nama: M. Abdul Raziq Siddiq" & vbCrLf & "Kelas: Teknik Informatika '25 - C" & vbCrLf & "NIM: 2507411052" & vbCrLf & "Email: m.abdul.raziq.siddiq.tik25@pnj.ac.id"
+        LabelHeader.Text = "Nama: -" & vbCrLf & "Kelas: -" & vbCrLf & "NIM: -" & vbCrLf & "Peran: -"
         ' 
         ' TextBoxKonfirPw
         ' 

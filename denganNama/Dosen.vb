@@ -3,7 +3,12 @@ Imports MySql.Data.MySqlClient
 Public Class Dosen
 
     Private Sub Dosen_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        LabelHeader.Text = "Nama: " & UserSession.Nama & vbCrLf & "NIP: " & UserSession.Username & vbCrLf & "Peran: Dosen Pengampu"
+        Dim nama As String = If(Not String.IsNullOrEmpty(UserSession.Nama), UserSession.Nama, "Dosen Pengampu")
+        Dim nip As String = If(Not String.IsNullOrEmpty(UserSession.Username), UserSession.Username, "-")
+
+        LabelHeader.Text = "Nama: " & nama & vbCrLf &
+                           "Jurusan: Teknik Informatika dan Komputer" & vbCrLf &
+                           "NIP: " & nip
     End Sub
 
     Private Sub ButtonTampilkan_Click(sender As Object, e As EventArgs) Handles ButtonTampilkan.Click

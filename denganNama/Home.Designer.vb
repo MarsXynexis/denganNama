@@ -22,8 +22,6 @@ Partial Class Home
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim ListViewItem1 As ListViewItem = New ListViewItem(New String() {"1", "Ibra Setiawadiawan, N.Sp.,", "Algoritma Jacobi", "Belum Diisi", ""}, -1)
-        Dim ListViewItem2 As ListViewItem = New ListViewItem(New String() {"2", "Skeletonayla, S.Ke, L.E., T.On", "Skeletonigraf", "Sudah Diisi"}, -1)
         MenuStrip1 = New MenuStrip()
         FileToolStripMenuItem = New ToolStripMenuItem()
         AkunSayaToolStripMenuItem = New ToolStripMenuItem()
@@ -117,9 +115,6 @@ Partial Class Home
         ' 
         ListViewDosen.Columns.AddRange(New ColumnHeader() {No, NamaDosen, Matkul, Status})
         ListViewDosen.Dock = DockStyle.Fill
-        ListViewItem1.Checked = True
-        ListViewItem1.StateImageIndex = 1
-        ListViewDosen.Items.AddRange(New ListViewItem() {ListViewItem1, ListViewItem2})
         ListViewDosen.Location = New Point(0, 0)
         ListViewDosen.Name = "ListViewDosen"
         ListViewDosen.Size = New Size(603, 287)
@@ -155,7 +150,7 @@ Partial Class Home
         LabelHeader.Name = "LabelHeader"
         LabelHeader.Size = New Size(218, 60)
         LabelHeader.TabIndex = 0
-        LabelHeader.Text = "Nama: M. Abdul Raziq Siddiq" & vbCrLf & "Kelas: Teknik Informatika '25 - C" & vbCrLf & "NIM: 2507411052" & vbCrLf
+        LabelHeader.Text = "Nama: -" & vbCrLf & "Kelas: -" & vbCrLf & "NIM: -"
         ' 
         ' ComboBoxTahun
         ' 

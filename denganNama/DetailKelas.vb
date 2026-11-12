@@ -2,13 +2,27 @@ Imports MySql.Data.MySqlClient
 
 Public Class DetailKelas
 
+    Private Class PilihanItem
+        Public Property Id As Integer
+        Public Property Teks As String
+
+        Public Sub New(idItem As Integer, teksItem As String)
+            Id = idItem
+            Teks = teksItem
+        End Sub
+
+        Public Overrides Function ToString() As String
+            Return Teks
+        End Function
+    End Class
+
     Public Property SelectedIdKelas As Integer = 0
 
-    Public Property SelectedNamaKelas As String = "TI - 3A"
+    Public Property SelectedNamaKelas As String = ""
 
-    Public Property SelectedProdi As String = "Sarjana Terapan Teknik Informatika"
+    Public Property SelectedProdi As String = ""
 
-    Public Property SelectedAngkatan As Integer = 2024
+    Public Property SelectedAngkatan As Integer = 2025
 
     Public Sub New()
         InitializeComponent()
@@ -28,6 +42,11 @@ Public Class DetailKelas
         LabelProdi.Text = "Program Studi: " & SelectedProdi
         LabelAngkatan.Text = "Angkatan: " & SelectedAngkatan.ToString()
 
+        ListViewMhs.FullRowSelect = True
+        ListViewMhs.GridLines = True
+        ListViewPengampu.FullRowSelect = True
+        ListViewPengampu.GridLines = True
+
         MuatPilihanDropdown()
         MuatDataMahasiswa()
         MuatDataPengampu()
@@ -39,12 +58,45 @@ Public Class DetailKelas
         ComboBoxPeriode.Items.Clear()
         ComboBoxFilterSemester.Items.Clear()
 
-        ComboBoxMatkul.Items.AddRange(New Object() {"Kecerdasan Buatan (TIK201)", "Pemrograman Visual Lanjut (TIK202)", "Basis Data Lanjut (TIK203)", "Etika Profesi (TIK204)", "Jaringan Komputer (TIK205)"})
-        ComboBoxDosen.Items.AddRange(New Object() {"Dr. Eng. Ir. Budi Santoso, M.Kom.", "Ir. Siti Rahmawati, M.T.", "Ferry Irwandi, S.Uki.", "Drs. Joko Widodo, M.T.", "Skeletonayla, S.Ke, L.E., T.On"})
-        ComboBoxPeriode.Items.AddRange(New Object() {"2025/2026 Ganjil", "2025/2026 Genap", "2024/2025 Ganjil", "2024/2025 Genap"})
-
         ComboBoxFilterSemester.Items.Add("[Semua Semester]")
-        ComboBoxFilterSemester.Items.AddRange(New Object() {"2025/2026 Ganjil", "2025/2026 Genap", "2024/2025 Ganjil", "2024/2025 Genap"})
+
+        Try
+            Using conn As MySqlConnection = db.GetConnection()
+                If conn IsNot Nothing Then
+                    Dim queryMatkul As String = "SELECT id, kode_matkul, nama_matkul, sks FROM matkul WHERE aktif = TRUE ORDER BY nama_matkul ASC"
+                    Using cmdMatkul As New MySqlCommand(queryMatkul, conn)
+                        Using reader As MySqlDataReader = cmdMatkul.ExecuteReader()
+                            While reader.Read()
+                                Dim display As String = reader("nama_matkul").ToString() & " (" & reader("kode_matkul").ToString() & " - " & reader("sks").ToString() & " SKS)"
+                                ComboBoxMatkul.Items.Add(New PilihanItem(Convert.ToInt32(reader("id")), display))
+                            End While
+                        End Using
+                    End Using
+
+                    Dim queryDosen As String = "SELECT id, nama, username FROM users WHERE role = 'dosen' AND aktif = TRUE ORDER BY nama ASC"
+                    Using cmdDosen As New MySqlCommand(queryDosen, conn)
+                        Using reader As MySqlDataReader = cmdDosen.ExecuteReader()
+                            While reader.Read()
+                                ComboBoxDosen.Items.Add(New PilihanItem(Convert.ToInt32(reader("id")), reader("nama").ToString()))
+                            End While
+                        End Using
+                    End Using
+
+                    Dim queryPeriode As String = "SELECT id, nama_periode FROM periode_edom ORDER BY id DESC"
+                    Using cmdPeriode As New MySqlCommand(queryPeriode, conn)
+                        Using reader As MySqlDataReader = cmdPeriode.ExecuteReader()
+                            While reader.Read()
+                                Dim namaPeriode As String = reader("nama_periode").ToString()
+                                ComboBoxPeriode.Items.Add(New PilihanItem(Convert.ToInt32(reader("id")), namaPeriode))
+                                ComboBoxFilterSemester.Items.Add(namaPeriode)
+                            End While
+                        End Using
+                    End Using
+                End If
+            End Using
+        Catch ex As Exception
+            MessageBox.Show("Gagal memuat daftar pilihan: " & ex.Message, "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
 
         If ComboBoxMatkul.Items.Count > 0 Then ComboBoxMatkul.SelectedIndex = 0
         If ComboBoxDosen.Items.Count > 0 Then ComboBoxDosen.SelectedIndex = 0
@@ -55,7 +107,7 @@ Public Class DetailKelas
     Private Sub MuatDataMahasiswa()
         ListViewMhs.Items.Clear()
 
-        Dim query As String = "SELECT id, username, nama, aktif FROM users WHERE role = 'mahasiswa' AND (id_kelas = @id_kelas OR @id_kelas = 0) ORDER BY username ASC"
+        Dim query As String = "SELECT id, username, nama, aktif FROM users WHERE role = 'mahasiswa' AND id_kelas = @id_kelas AND aktif = TRUE ORDER BY username ASC"
 
         Try
             Using conn As MySqlConnection = db.GetConnection()
@@ -88,23 +140,7 @@ Public Class DetailKelas
             MessageBox.Show("Gagal memuat data mahasiswa: " & ex.Message, "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
 
-        If ListViewMhs.Items.Count = 0 Then
-            TambahItemMhsContoh("1", "2307411001", "Farhan Ibra Andhika", "Aktif", 1)
-            TambahItemMhsContoh("2", "2307411002", "M. Abdul Raziq Siddiq", "Aktif", 2)
-            TambahItemMhsContoh("3", "2307411003", "Nadhif Athallah", "Aktif", 3)
-            TambahItemMhsContoh("4", "2307411004", "Skeletonayla", "Aktif", 4)
-        End If
-
         LabelTotalMahasiswa.Text = "Total Mahasiswa: " & ListViewMhs.Items.Count.ToString() & " Terdaftar"
-    End Sub
-
-    Private Sub TambahItemMhsContoh(no As String, nim As String, nama As String, status As String, id As Integer)
-        Dim item As New ListViewItem(no)
-        item.Tag = id
-        item.SubItems.Add(nim)
-        item.SubItems.Add(nama)
-        item.SubItems.Add(status)
-        ListViewMhs.Items.Add(item)
     End Sub
 
     Private Sub MuatDataPengampu()
@@ -147,26 +183,7 @@ Public Class DetailKelas
             MessageBox.Show("Gagal memuat data penugasan pengampu: " & ex.Message, "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error)
         End Try
 
-        If ListViewPengampu.Items.Count = 0 Then
-            TambahItemPengampuContoh("1", "TIK201", "Kecerdasan Buatan", "3", "Dr. Eng. Ir. Budi Santoso, M.Kom.", "2025/2026 Ganjil", 1)
-            TambahItemPengampuContoh("2", "TIK202", "Pemrograman Visual Lanjut", "3", "Ir. Siti Rahmawati, M.T.", "2025/2026 Ganjil", 2)
-            TambahItemPengampuContoh("3", "TIK203", "Basis Data Lanjut", "3", "Ferry Irwandi, S.Uki.", "2025/2026 Ganjil", 3)
-            TambahItemPengampuContoh("4", "TIK204", "Etika Profesi", "2", "Drs. Joko Widodo, M.T.", "2025/2026 Genap", 4)
-            TambahItemPengampuContoh("5", "TIK205", "Jaringan Komputer", "3", "Skeletonayla, S.Ke, L.E., T.On", "2024/2025 Ganjil", 5)
-        End If
-
         TerapkanFilterSemester()
-    End Sub
-
-    Private Sub TambahItemPengampuContoh(no As String, kode As String, nama As String, sks As String, dosen As String, periode As String, id As Integer)
-        Dim item As New ListViewItem(no)
-        item.Tag = id
-        item.SubItems.Add(kode)
-        item.SubItems.Add(nama)
-        item.SubItems.Add(sks)
-        item.SubItems.Add(dosen)
-        item.SubItems.Add(periode)
-        ListViewPengampu.Items.Add(item)
     End Sub
 
     Private Sub ComboBoxFilterSemester_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBoxFilterSemester.SelectedIndexChanged
@@ -178,14 +195,11 @@ Public Class DetailKelas
     End Sub
 
     Private Sub TerapkanFilterSemester()
+        If ComboBoxFilterSemester.SelectedItem Is Nothing Then Exit Sub
+
         Dim periodeDipilih As String = ComboBoxFilterSemester.SelectedItem.ToString()
 
-        If periodeDipilih = "[Semua Semester]" Then
-            MuatDataPengampuUlang()
-            Exit Sub
-        End If
-
-        MuatDataPengampuUlang()
+        If periodeDipilih = "[Semua Semester]" Then Exit Sub
 
         For i As Integer = ListViewPengampu.Items.Count - 1 To 0 Step -1
             Dim periodeItem As String = ListViewPengampu.Items(i).SubItems(5).Text
@@ -194,16 +208,6 @@ Public Class DetailKelas
                 ListViewPengampu.Items.RemoveAt(i)
             End If
         Next
-    End Sub
-
-    Private Sub MuatDataPengampuUlang()
-        ListViewPengampu.Items.Clear()
-
-        TambahItemPengampuContoh("1", "TIK201", "Kecerdasan Buatan", "3", "Dr. Eng. Ir. Budi Santoso, M.Kom.", "2025/2026 Ganjil", 1)
-        TambahItemPengampuContoh("2", "TIK202", "Pemrograman Visual Lanjut", "3", "Ir. Siti Rahmawati, M.T.", "2025/2026 Ganjil", 2)
-        TambahItemPengampuContoh("3", "TIK203", "Basis Data Lanjut", "3", "Ferry Irwandi, S.Uki.", "2025/2026 Ganjil", 3)
-        TambahItemPengampuContoh("4", "TIK204", "Etika Profesi", "2", "Drs. Joko Widodo, M.T.", "2025/2026 Genap", 4)
-        TambahItemPengampuContoh("5", "TIK205", "Jaringan Komputer", "3", "Skeletonayla, S.Ke, L.E., T.On", "2024/2025 Ganjil", 5)
     End Sub
 
     Private Sub ButtonTutup_Click(sender As Object, e As EventArgs) Handles ButtonTutup.Click
@@ -235,7 +239,48 @@ Public Class DetailKelas
     End Sub
 
     Private Sub ButtonTambahMhs_Click(sender As Object, e As EventArgs) Handles ButtonTambahMhs.Click
-        MessageBox.Show("Membuka formulir tambah mahasiswa baru untuk kelas " & SelectedNamaKelas & ".", "Tambah Mahasiswa", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        Dim nim As String = InputBox("Masukkan NIM Mahasiswa:", "Tambah Mahasiswa ke Kelas", "")
+        If String.IsNullOrWhiteSpace(nim) Then Exit Sub
+
+        Dim nama As String = InputBox("Masukkan Nama Mahasiswa:", "Tambah Mahasiswa ke Kelas", "")
+        If String.IsNullOrWhiteSpace(nama) Then Exit Sub
+
+        Dim queryCek As String = "SELECT id FROM users WHERE username = @nim LIMIT 1"
+
+        Try
+            Using conn As MySqlConnection = db.GetConnection()
+                If conn IsNot Nothing Then
+                    Dim idUser As Object = Nothing
+
+                    Using cmdCek As New MySqlCommand(queryCek, conn)
+                        cmdCek.Parameters.AddWithValue("@nim", nim.Trim())
+                        idUser = cmdCek.ExecuteScalar()
+                    End Using
+
+                    If idUser IsNot Nothing Then
+                        Dim queryUpdate As String = "UPDATE users SET id_kelas = @id_kelas, aktif = TRUE WHERE id = @id"
+                        Using cmdUpd As New MySqlCommand(queryUpdate, conn)
+                            cmdUpd.Parameters.AddWithValue("@id_kelas", SelectedIdKelas)
+                            cmdUpd.Parameters.AddWithValue("@id", Convert.ToInt32(idUser))
+                            cmdUpd.ExecuteNonQuery()
+                        End Using
+                    Else
+                        Dim queryInsert As String = "INSERT INTO users (username, password, nama, role, id_kelas, aktif) VALUES (@nim, SHA2('mhs', 256), @nama, 'mahasiswa', @id_kelas, TRUE)"
+                        Using cmdIns As New MySqlCommand(queryInsert, conn)
+                            cmdIns.Parameters.AddWithValue("@nim", nim.Trim())
+                            cmdIns.Parameters.AddWithValue("@nama", nama.Trim())
+                            cmdIns.Parameters.AddWithValue("@id_kelas", SelectedIdKelas)
+                            cmdIns.ExecuteNonQuery()
+                        End Using
+                    End If
+                End If
+            End Using
+
+            MuatDataMahasiswa()
+            MessageBox.Show("Mahasiswa " & nama.Trim() & " berhasil dimasukkan ke kelas " & SelectedNamaKelas & ".", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        Catch ex As Exception
+            MessageBox.Show("Gagal menambahkan mahasiswa: " & ex.Message, "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
     End Sub
 
     Private Sub ButtonEditMhs_Click(sender As Object, e As EventArgs) Handles ButtonEditMhs.Click
@@ -244,8 +289,30 @@ Public Class DetailKelas
             Exit Sub
         End If
 
-        Dim namaMhs As String = ListViewMhs.SelectedItems(0).SubItems(2).Text
-        MessageBox.Show("Membuka formulir edit data mahasiswa: " & namaMhs, "Edit Mahasiswa", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        Dim idMhs As Integer = Convert.ToInt32(ListViewMhs.SelectedItems(0).Tag)
+        Dim namaLama As String = ListViewMhs.SelectedItems(0).SubItems(2).Text
+        Dim namaBaru As String = InputBox("Ubah Nama Mahasiswa:", "Edit Mahasiswa", namaLama)
+
+        If String.IsNullOrWhiteSpace(namaBaru) OrElse namaBaru.Trim() = namaLama Then Exit Sub
+
+        Dim query As String = "UPDATE users SET nama = @nama WHERE id = @id"
+
+        Try
+            Using conn As MySqlConnection = db.GetConnection()
+                If conn IsNot Nothing Then
+                    Using cmd As New MySqlCommand(query, conn)
+                        cmd.Parameters.AddWithValue("@nama", namaBaru.Trim())
+                        cmd.Parameters.AddWithValue("@id", idMhs)
+                        cmd.ExecuteNonQuery()
+                    End Using
+                End If
+            End Using
+
+            MuatDataMahasiswa()
+            MessageBox.Show("Nama mahasiswa berhasil diperbarui.", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        Catch ex As Exception
+            MessageBox.Show("Gagal memperbarui data mahasiswa: " & ex.Message, "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
     End Sub
 
     Private Sub ButtonHapusMhs_Click(sender As Object, e As EventArgs) Handles ButtonHapusMhs.Click
@@ -254,29 +321,61 @@ Public Class DetailKelas
             Exit Sub
         End If
 
+        Dim idMhs As Integer = Convert.ToInt32(ListViewMhs.SelectedItems(0).Tag)
         Dim namaMhs As String = ListViewMhs.SelectedItems(0).SubItems(2).Text
-        Dim konfirmasi As DialogResult = MessageBox.Show("Apakah Anda yakin ingin menghapus mahasiswa " & namaMhs & " dari kelas " & SelectedNamaKelas & "?", "Konfirmasi Hapus", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+        Dim konfirmasi As DialogResult = MessageBox.Show("Apakah Anda yakin ingin mengeluarkan mahasiswa " & namaMhs & " dari kelas " & SelectedNamaKelas & "?", "Konfirmasi Hapus", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
 
         If konfirmasi = DialogResult.Yes Then
-            ListViewMhs.Items.Remove(ListViewMhs.SelectedItems(0))
-            LabelTotalMahasiswa.Text = "Total Mahasiswa: " & ListViewMhs.Items.Count.ToString() & " Terdaftar"
-            MessageBox.Show("Mahasiswa berhasil dihapus dari kelas.", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Dim query As String = "UPDATE users SET id_kelas = NULL WHERE id = @id"
+
+            Try
+                Using conn As MySqlConnection = db.GetConnection()
+                    If conn IsNot Nothing Then
+                        Using cmd As New MySqlCommand(query, conn)
+                            cmd.Parameters.AddWithValue("@id", idMhs)
+                            cmd.ExecuteNonQuery()
+                        End Using
+                    End If
+                End Using
+
+                MuatDataMahasiswa()
+                MessageBox.Show("Mahasiswa berhasil dikeluarkan dari kelas.", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Catch ex As Exception
+                MessageBox.Show("Gagal menghapus mahasiswa dari kelas: " & ex.Message, "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End Try
         End If
     End Sub
 
     Private Sub ButtonSimpanPengampu_Click(sender As Object, e As EventArgs) Handles ButtonSimpanPengampu.Click
-        If ComboBoxMatkul.SelectedIndex < 0 OrElse ComboBoxDosen.SelectedIndex < 0 Then
-            MessageBox.Show("Silakan pilih mata kuliah dan dosen pengampu terlebih dahulu.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+        Dim itemMatkul As PilihanItem = TryCast(ComboBoxMatkul.SelectedItem, PilihanItem)
+        Dim itemDosen As PilihanItem = TryCast(ComboBoxDosen.SelectedItem, PilihanItem)
+        Dim itemPeriode As PilihanItem = TryCast(ComboBoxPeriode.SelectedItem, PilihanItem)
+
+        If itemMatkul Is Nothing OrElse itemDosen Is Nothing OrElse itemPeriode Is Nothing Then
+            MessageBox.Show("Silakan lengkapi pilihan mata kuliah, dosen, dan periode terlebih dahulu.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub
         End If
 
-        Dim matkulDipilih As String = ComboBoxMatkul.SelectedItem.ToString()
-        Dim dosenDipilih As String = ComboBoxDosen.SelectedItem.ToString()
-        Dim periodeDipilih As String = ComboBoxPeriode.SelectedItem.ToString()
-        Dim nomorBaru As Integer = ListViewPengampu.Items.Count + 1
+        Dim query As String = "INSERT INTO pengampu (id_kelas, id_matkul, id_dosen, id_periode, aktif) VALUES (@id_kelas, @id_matkul, @id_dosen, @id_periode, TRUE)"
 
-        TambahItemPengampuContoh(nomorBaru.ToString(), "TIK" & (200 + nomorBaru).ToString(), matkulDipilih, "3", dosenDipilih, periodeDipilih, nomorBaru)
-        MessageBox.Show("Penugasan dosen pengampu untuk " & matkulDipilih & " berhasil disimpan.", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        Try
+            Using conn As MySqlConnection = db.GetConnection()
+                If conn IsNot Nothing Then
+                    Using cmd As New MySqlCommand(query, conn)
+                        cmd.Parameters.AddWithValue("@id_kelas", SelectedIdKelas)
+                        cmd.Parameters.AddWithValue("@id_matkul", itemMatkul.Id)
+                        cmd.Parameters.AddWithValue("@id_dosen", itemDosen.Id)
+                        cmd.Parameters.AddWithValue("@id_periode", itemPeriode.Id)
+                        cmd.ExecuteNonQuery()
+                    End Using
+                End If
+            End Using
+
+            MuatDataPengampu()
+            MessageBox.Show("Penugasan pengampu berhasil ditambahkan.", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        Catch ex As Exception
+            MessageBox.Show("Gagal menyimpan penugasan pengampu: " & ex.Message, "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
     End Sub
 
     Private Sub ButtonHapusPengampu_Click(sender As Object, e As EventArgs) Handles ButtonHapusPengampu.Click
@@ -285,12 +384,28 @@ Public Class DetailKelas
             Exit Sub
         End If
 
-        Dim matkul As String = ListViewPengampu.SelectedItems(0).SubItems(2).Text
-        Dim konfirmasi As DialogResult = MessageBox.Show("Apakah Anda yakin ingin menghapus penugasan untuk " & matkul & "?", "Konfirmasi Hapus", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+        Dim idPengampu As Integer = Convert.ToInt32(ListViewPengampu.SelectedItems(0).Tag)
+        Dim namaMatkul As String = ListViewPengampu.SelectedItems(0).SubItems(2).Text
+        Dim konfirmasi As DialogResult = MessageBox.Show("Apakah Anda yakin ingin menghapus penugasan untuk " & namaMatkul & "?", "Konfirmasi Hapus", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
 
         If konfirmasi = DialogResult.Yes Then
-            ListViewPengampu.Items.Remove(ListViewPengampu.SelectedItems(0))
-            MessageBox.Show("Penugasan pengampu berhasil dihapus.", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Dim query As String = "UPDATE pengampu SET aktif = FALSE WHERE id = @id"
+
+            Try
+                Using conn As MySqlConnection = db.GetConnection()
+                    If conn IsNot Nothing Then
+                        Using cmd As New MySqlCommand(query, conn)
+                            cmd.Parameters.AddWithValue("@id", idPengampu)
+                            cmd.ExecuteNonQuery()
+                        End Using
+                    End If
+                End Using
+
+                MuatDataPengampu()
+                MessageBox.Show("Penugasan pengampu berhasil dihapus.", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Catch ex As Exception
+                MessageBox.Show("Gagal menghapus penugasan: " & ex.Message, "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            End Try
         End If
     End Sub
 

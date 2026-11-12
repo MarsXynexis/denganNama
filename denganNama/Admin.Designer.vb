@@ -22,12 +22,6 @@ Partial Class Admin
     'Do not modify it using the code editor.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
-        Dim ListViewItem7 As ListViewItem = New ListViewItem(New String() {"1", "198501152010121001", "Dr. Eng. Ir. Budi Santoso, M.Kom.", "Aktif"}, -1)
-        Dim ListViewItem8 As ListViewItem = New ListViewItem(New String() {"2", "198803202015042002", "Ir. Siti Rahmawati, M.T.", "Aktif"}, -1)
-        Dim ListViewItem9 As ListViewItem = New ListViewItem(New String() {"3", "199007122019031003", "Ferry Irwandi, S.Uki.", "Aktif"}, -1)
-        Dim ListViewItem10 As ListViewItem = New ListViewItem(New String() {"1", "2307411001", "Farhan Ibra Andhika", "TI - 3A", "Aktif"}, -1)
-        Dim ListViewItem11 As ListViewItem = New ListViewItem(New String() {"2", "2307411002", "M. Abdul Raziq Siddiq", "TI - 3A", "Aktif"}, -1)
-        Dim ListViewItem12 As ListViewItem = New ListViewItem(New String() {"3", "2307411003", "Nadhif Athallah", "TI - 3B", "Aktif"}, -1)
         MenuStrip1 = New MenuStrip()
         FileToolStripMenuItem = New ToolStripMenuItem()
         AkunSayaToolStripMenuItem = New ToolStripMenuItem()
@@ -99,7 +93,6 @@ Partial Class Admin
         TabPageDosen.SuspendLayout()
         PanelDosen.SuspendLayout()
         TabPageKelas.SuspendLayout()
-        
         GroupBox1.SuspendLayout()
         TabPageMhs.SuspendLayout()
         PanelMhs.SuspendLayout()
@@ -112,7 +105,8 @@ Partial Class Admin
         MenuStrip1.Items.AddRange(New ToolStripItem() {FileToolStripMenuItem, AboutToolStripMenuItem})
         MenuStrip1.Location = New Point(0, 0)
         MenuStrip1.Name = "MenuStrip1"
-        MenuStrip1.Size = New Size(1062, 28)
+        MenuStrip1.Padding = New Padding(5, 2, 0, 2)
+        MenuStrip1.Size = New Size(929, 24)
         MenuStrip1.TabIndex = 8
         MenuStrip1.Text = "MenuStrip1"
         ' 
@@ -120,60 +114,62 @@ Partial Class Admin
         ' 
         FileToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {AkunSayaToolStripMenuItem, LogOutToolStripMenuItem, ExitToolStripMenuItem})
         FileToolStripMenuItem.Name = "FileToolStripMenuItem"
-        FileToolStripMenuItem.Size = New Size(46, 24)
+        FileToolStripMenuItem.Size = New Size(37, 20)
         FileToolStripMenuItem.Text = "File"
         ' 
         ' AkunSayaToolStripMenuItem
         ' 
         AkunSayaToolStripMenuItem.Name = "AkunSayaToolStripMenuItem"
-        AkunSayaToolStripMenuItem.Size = New Size(160, 26)
+        AkunSayaToolStripMenuItem.Size = New Size(129, 22)
         AkunSayaToolStripMenuItem.Text = "Akun Saya"
         ' 
         ' LogOutToolStripMenuItem
         ' 
         LogOutToolStripMenuItem.Name = "LogOutToolStripMenuItem"
-        LogOutToolStripMenuItem.Size = New Size(160, 26)
+        LogOutToolStripMenuItem.Size = New Size(129, 22)
         LogOutToolStripMenuItem.Text = "Log Out"
         ' 
         ' ExitToolStripMenuItem
         ' 
         ExitToolStripMenuItem.Name = "ExitToolStripMenuItem"
-        ExitToolStripMenuItem.Size = New Size(160, 26)
+        ExitToolStripMenuItem.Size = New Size(129, 22)
         ExitToolStripMenuItem.Text = "Exit"
         ' 
         ' AboutToolStripMenuItem
         ' 
         AboutToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {PanduanToolStripMenuItem, AboutToolStripMenuItem1})
         AboutToolStripMenuItem.Name = "AboutToolStripMenuItem"
-        AboutToolStripMenuItem.Size = New Size(64, 24)
+        AboutToolStripMenuItem.Size = New Size(52, 20)
         AboutToolStripMenuItem.Text = "About"
         ' 
         ' PanduanToolStripMenuItem
         ' 
         PanduanToolStripMenuItem.Name = "PanduanToolStripMenuItem"
-        PanduanToolStripMenuItem.Size = New Size(148, 26)
+        PanduanToolStripMenuItem.Size = New Size(121, 22)
         PanduanToolStripMenuItem.Text = "Panduan"
         ' 
         ' AboutToolStripMenuItem1
         ' 
         AboutToolStripMenuItem1.Name = "AboutToolStripMenuItem1"
-        AboutToolStripMenuItem1.Size = New Size(148, 26)
+        AboutToolStripMenuItem1.Size = New Size(121, 22)
         AboutToolStripMenuItem1.Text = "About"
         ' 
         ' ButtonAkun
         ' 
-        ButtonAkun.Location = New Point(945, 38)
+        ButtonAkun.Location = New Point(827, 28)
+        ButtonAkun.Margin = New Padding(3, 2, 3, 2)
         ButtonAkun.Name = "ButtonAkun"
-        ButtonAkun.Size = New Size(101, 29)
+        ButtonAkun.Size = New Size(88, 22)
         ButtonAkun.TabIndex = 11
         ButtonAkun.Text = "Akun Saya"
         ButtonAkun.UseVisualStyleBackColor = True
         ' 
         ' ButtonLogout
         ' 
-        ButtonLogout.Location = New Point(945, 70)
+        ButtonLogout.Location = New Point(827, 52)
+        ButtonLogout.Margin = New Padding(3, 2, 3, 2)
         ButtonLogout.Name = "ButtonLogout"
-        ButtonLogout.Size = New Size(101, 29)
+        ButtonLogout.Size = New Size(88, 22)
         ButtonLogout.TabIndex = 10
         ButtonLogout.Text = "Logout"
         ButtonLogout.UseVisualStyleBackColor = True
@@ -181,48 +177,50 @@ Partial Class Admin
         ' LabelHeader
         ' 
         LabelHeader.AutoSize = True
-        LabelHeader.Location = New Point(655, 38)
+        LabelHeader.Location = New Point(573, 28)
         LabelHeader.Name = "LabelHeader"
-        LabelHeader.Size = New Size(284, 60)
+        LabelHeader.Size = New Size(230, 45)
         LabelHeader.TabIndex = 9
         LabelHeader.Text = "Nama: Ferry Irwandi, S.Uki." & vbCrLf & "Jurusan: Teknik Informatika dan Komputer" & vbCrLf & "NIP: 6281291150387"
         ' 
         ' LabelTitle
         ' 
         LabelTitle.AutoSize = True
-        LabelTitle.Font = New Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        LabelTitle.Location = New Point(12, 38)
+        LabelTitle.Font = New Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point)
+        LabelTitle.Location = New Point(10, 28)
         LabelTitle.Name = "LabelTitle"
-        LabelTitle.Size = New Size(593, 31)
+        LabelTitle.Size = New Size(494, 25)
         LabelTitle.TabIndex = 12
         LabelTitle.Text = "SISTEM EVALUASI DOSEN OLEH MAHASISWA (EDOM)"
         ' 
         ' LabelSubtitle
         ' 
         LabelSubtitle.AutoSize = True
-        LabelSubtitle.Font = New Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        LabelSubtitle.Location = New Point(16, 69)
+        LabelSubtitle.Font = New Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point)
+        LabelSubtitle.Location = New Point(14, 52)
         LabelSubtitle.Name = "LabelSubtitle"
-        LabelSubtitle.Size = New Size(414, 20)
+        LabelSubtitle.Size = New Size(331, 15)
         LabelSubtitle.TabIndex = 13
         LabelSubtitle.Text = "Panel Utama Manajemen & Penilaian Kinerja Pengajaran Dosen"
         ' 
         ' TabPageRekap
         ' 
-        TabPageRekap.Location = New Point(4, 29)
+        TabPageRekap.Location = New Point(4, 24)
+        TabPageRekap.Margin = New Padding(3, 2, 3, 2)
         TabPageRekap.Name = "TabPageRekap"
-        TabPageRekap.Padding = New Padding(3, 3, 3, 3)
-        TabPageRekap.Size = New Size(1030, 590)
+        TabPageRekap.Padding = New Padding(3, 2, 3, 2)
+        TabPageRekap.Size = New Size(900, 439)
         TabPageRekap.TabIndex = 5
         TabPageRekap.Text = "Rekapitulasi EDOM"
         TabPageRekap.UseVisualStyleBackColor = True
         ' 
         ' TabPageSetup
         ' 
-        TabPageSetup.Location = New Point(4, 29)
+        TabPageSetup.Location = New Point(4, 24)
+        TabPageSetup.Margin = New Padding(3, 2, 3, 2)
         TabPageSetup.Name = "TabPageSetup"
-        TabPageSetup.Padding = New Padding(3, 3, 3, 3)
-        TabPageSetup.Size = New Size(1030, 590)
+        TabPageSetup.Padding = New Padding(3, 2, 3, 2)
+        TabPageSetup.Size = New Size(900, 439)
         TabPageSetup.TabIndex = 4
         TabPageSetup.Text = "Setup EDOM"
         TabPageSetup.UseVisualStyleBackColor = True
@@ -236,63 +234,70 @@ Partial Class Admin
         TabPageDosen.Controls.Add(ButtonTambahDosen)
         TabPageDosen.Controls.Add(ButtonEditDosen)
         TabPageDosen.Controls.Add(PanelDosen)
-        TabPageDosen.Location = New Point(4, 29)
+        TabPageDosen.Location = New Point(4, 24)
+        TabPageDosen.Margin = New Padding(3, 2, 3, 2)
         TabPageDosen.Name = "TabPageDosen"
-        TabPageDosen.Padding = New Padding(3, 3, 3, 3)
-        TabPageDosen.Size = New Size(1030, 590)
+        TabPageDosen.Padding = New Padding(3, 2, 3, 2)
+        TabPageDosen.Size = New Size(900, 439)
         TabPageDosen.TabIndex = 3
         TabPageDosen.Text = "Daftar Dosen"
         TabPageDosen.UseVisualStyleBackColor = True
         ' 
         ' TextBoxCariDosen
         ' 
-        TextBoxCariDosen.Location = New Point(21, 20)
+        TextBoxCariDosen.Location = New Point(18, 15)
+        TextBoxCariDosen.Margin = New Padding(3, 2, 3, 2)
         TextBoxCariDosen.Name = "TextBoxCariDosen"
         TextBoxCariDosen.PlaceholderText = "Cari Nama Dosen"
-        TextBoxCariDosen.Size = New Size(295, 27)
+        TextBoxCariDosen.Size = New Size(259, 23)
         TextBoxCariDosen.TabIndex = 24
         ' 
         ' ButtonCariDosen
         ' 
-        ButtonCariDosen.Location = New Point(322, 19)
+        ButtonCariDosen.Location = New Point(282, 14)
+        ButtonCariDosen.Margin = New Padding(3, 2, 3, 2)
         ButtonCariDosen.Name = "ButtonCariDosen"
-        ButtonCariDosen.Size = New Size(68, 29)
+        ButtonCariDosen.Size = New Size(60, 22)
         ButtonCariDosen.TabIndex = 23
         ButtonCariDosen.Text = "Cari"
         ButtonCariDosen.UseVisualStyleBackColor = True
         ' 
         ' Button1
         ' 
-        Button1.Location = New Point(838, 229)
+        Button1.Location = New Point(733, 172)
+        Button1.Margin = New Padding(3, 2, 3, 2)
         Button1.Name = "Button1"
-        Button1.Size = New Size(167, 29)
+        Button1.Size = New Size(146, 22)
         Button1.TabIndex = 22
         Button1.Text = "Reset Password"
         Button1.UseVisualStyleBackColor = True
         ' 
         ' ButtonHapusDosen
         ' 
-        ButtonHapusDosen.Location = New Point(838, 115)
+        ButtonHapusDosen.Location = New Point(733, 86)
+        ButtonHapusDosen.Margin = New Padding(3, 2, 3, 2)
         ButtonHapusDosen.Name = "ButtonHapusDosen"
-        ButtonHapusDosen.Size = New Size(167, 29)
+        ButtonHapusDosen.Size = New Size(146, 22)
         ButtonHapusDosen.TabIndex = 21
         ButtonHapusDosen.Text = "Hapus Dosen"
         ButtonHapusDosen.UseVisualStyleBackColor = True
         ' 
         ' ButtonTambahDosen
         ' 
-        ButtonTambahDosen.Location = New Point(838, 60)
+        ButtonTambahDosen.Location = New Point(733, 45)
+        ButtonTambahDosen.Margin = New Padding(3, 2, 3, 2)
         ButtonTambahDosen.Name = "ButtonTambahDosen"
-        ButtonTambahDosen.Size = New Size(167, 29)
+        ButtonTambahDosen.Size = New Size(146, 22)
         ButtonTambahDosen.TabIndex = 20
         ButtonTambahDosen.Text = "Tambah Dosen"
         ButtonTambahDosen.UseVisualStyleBackColor = True
         ' 
         ' ButtonEditDosen
         ' 
-        ButtonEditDosen.Location = New Point(838, 172)
+        ButtonEditDosen.Location = New Point(733, 129)
+        ButtonEditDosen.Margin = New Padding(3, 2, 3, 2)
         ButtonEditDosen.Name = "ButtonEditDosen"
-        ButtonEditDosen.Size = New Size(167, 29)
+        ButtonEditDosen.Size = New Size(146, 22)
         ButtonEditDosen.TabIndex = 19
         ButtonEditDosen.Text = "Edit Dosen"
         ButtonEditDosen.UseVisualStyleBackColor = True
@@ -300,21 +305,20 @@ Partial Class Admin
         ' PanelDosen
         ' 
         PanelDosen.Controls.Add(ListViewDosen)
-        PanelDosen.Location = New Point(21, 60)
+        PanelDosen.Location = New Point(18, 45)
+        PanelDosen.Margin = New Padding(3, 2, 3, 2)
         PanelDosen.Name = "PanelDosen"
-        PanelDosen.Size = New Size(791, 511)
+        PanelDosen.Size = New Size(692, 383)
         PanelDosen.TabIndex = 18
         ' 
         ' ListViewDosen
         ' 
         ListViewDosen.Columns.AddRange(New ColumnHeader() {ColumnHeader6, ColumnHeader7, ColumnHeader9, ColumnHeader10})
         ListViewDosen.Dock = DockStyle.Fill
-        ListViewItem7.Checked = True
-        ListViewItem7.StateImageIndex = 1
-        ListViewDosen.Items.AddRange(New ListViewItem() {ListViewItem7, ListViewItem8, ListViewItem9})
         ListViewDosen.Location = New Point(0, 0)
+        ListViewDosen.Margin = New Padding(3, 2, 3, 2)
         ListViewDosen.Name = "ListViewDosen"
-        ListViewDosen.Size = New Size(791, 511)
+        ListViewDosen.Size = New Size(692, 383)
         ListViewDosen.TabIndex = 4
         ListViewDosen.UseCompatibleStateImageBehavior = False
         ListViewDosen.View = View.Details
@@ -327,19 +331,16 @@ Partial Class Admin
         ' ColumnHeader7
         ' 
         ColumnHeader7.Text = "NIP"
-        ColumnHeader7.Width = 160
         ColumnHeader7.Width = 200
         ' 
         ' ColumnHeader9
         ' 
         ColumnHeader9.Text = "Nama Dosen"
-        ColumnHeader9.Width = 280
         ColumnHeader9.Width = 240
         ' 
         ' ColumnHeader10
         ' 
         ColumnHeader10.Text = "Status Akun"
-        ColumnHeader10.Width = 120
         ColumnHeader10.Width = 160
         ' 
         ' TabPageKelas
@@ -348,10 +349,11 @@ Partial Class Admin
         TabPageKelas.Controls.Add(Button6)
         TabPageKelas.Controls.Add(TextBox2)
         TabPageKelas.Controls.Add(GroupBox1)
-        TabPageKelas.Location = New Point(4, 29)
+        TabPageKelas.Location = New Point(4, 24)
+        TabPageKelas.Margin = New Padding(3, 2, 3, 2)
         TabPageKelas.Name = "TabPageKelas"
-        TabPageKelas.Padding = New Padding(3, 3, 3, 3)
-        TabPageKelas.Size = New Size(1030, 590)
+        TabPageKelas.Padding = New Padding(3, 2, 3, 2)
+        TabPageKelas.Size = New Size(900, 439)
         TabPageKelas.TabIndex = 2
         TabPageKelas.Text = "Daftar Kelas"
         TabPageKelas.UseVisualStyleBackColor = True
@@ -361,10 +363,10 @@ Partial Class Admin
         ListViewKelas.Columns.AddRange(New ColumnHeader() {colKelasNo, colKelasNama, colKelasProdi, colKelasAngkatan, colKelasTotalMhs, colKelasStatus})
         ListViewKelas.FullRowSelect = True
         ListViewKelas.GridLines = True
-        ListViewKelas.Location = New Point(14, 244)
+        ListViewKelas.Location = New Point(12, 183)
         ListViewKelas.Margin = New Padding(2)
         ListViewKelas.Name = "ListViewKelas"
-        ListViewKelas.Size = New Size(995, 326)
+        ListViewKelas.Size = New Size(871, 246)
         ListViewKelas.TabIndex = 3
         ListViewKelas.UseCompatibleStateImageBehavior = False
         ListViewKelas.View = View.Details
@@ -401,22 +403,22 @@ Partial Class Admin
         ' 
         ' Button6
         ' 
-        Button6.Location = New Point(920, 205)
-        Button6.Margin = New Padding(2, 2, 2, 2)
+        Button6.Location = New Point(805, 154)
+        Button6.Margin = New Padding(2)
         Button6.Name = "Button6"
-        Button6.Size = New Size(90, 27)
+        Button6.Size = New Size(79, 20)
         Button6.TabIndex = 2
         Button6.Text = "Cari"
         Button6.UseVisualStyleBackColor = True
         ' 
         ' TextBox2
         ' 
-        TextBox2.Location = New Point(14, 202)
-        TextBox2.Margin = New Padding(2, 2, 2, 2)
+        TextBox2.Location = New Point(12, 152)
+        TextBox2.Margin = New Padding(2)
         TextBox2.Multiline = True
         TextBox2.Name = "TextBox2"
         TextBox2.PlaceholderText = "Cari Kelas / Program Studi / Angkatan"
-        TextBox2.Size = New Size(891, 30)
+        TextBox2.Size = New Size(780, 24)
         TextBox2.TabIndex = 1
         ' 
         ' GroupBox1
@@ -433,127 +435,127 @@ Partial Class Admin
         GroupBox1.Controls.Add(Label3)
         GroupBox1.Controls.Add(Label2)
         GroupBox1.Controls.Add(Label1)
-        GroupBox1.Location = New Point(14, 16)
-        GroupBox1.Margin = New Padding(2, 2, 2, 2)
+        GroupBox1.Location = New Point(12, 12)
+        GroupBox1.Margin = New Padding(2)
         GroupBox1.Name = "GroupBox1"
-        GroupBox1.Padding = New Padding(2, 2, 2, 2)
-        GroupBox1.Size = New Size(1002, 170)
+        GroupBox1.Padding = New Padding(2)
+        GroupBox1.Size = New Size(877, 128)
         GroupBox1.TabIndex = 0
         GroupBox1.TabStop = False
         GroupBox1.Text = "Data Kelas"
         ' 
         ' Button5
         ' 
-        Button5.Location = New Point(690, 126)
-        Button5.Margin = New Padding(2, 2, 2, 2)
+        Button5.Location = New Point(604, 94)
+        Button5.Margin = New Padding(2)
         Button5.Name = "Button5"
-        Button5.Size = New Size(134, 27)
+        Button5.Size = New Size(117, 20)
         Button5.TabIndex = 11
         Button5.Text = "Reset"
         Button5.UseVisualStyleBackColor = True
         ' 
         ' Button4
         ' 
-        Button4.Location = New Point(514, 126)
-        Button4.Margin = New Padding(2, 2, 2, 2)
+        Button4.Location = New Point(450, 94)
+        Button4.Margin = New Padding(2)
         Button4.Name = "Button4"
-        Button4.Size = New Size(136, 27)
+        Button4.Size = New Size(119, 20)
         Button4.TabIndex = 10
         Button4.Text = "Hapus"
         Button4.UseVisualStyleBackColor = True
         ' 
         ' Button3
         ' 
-        Button3.Location = New Point(349, 126)
-        Button3.Margin = New Padding(2, 2, 2, 2)
+        Button3.Location = New Point(305, 94)
+        Button3.Margin = New Padding(2)
         Button3.Name = "Button3"
-        Button3.Size = New Size(135, 27)
+        Button3.Size = New Size(118, 20)
         Button3.TabIndex = 9
         Button3.Text = "Update"
         Button3.UseVisualStyleBackColor = True
         ' 
         ' Button2
         ' 
-        Button2.Location = New Point(186, 126)
-        Button2.Margin = New Padding(2, 2, 2, 2)
+        Button2.Location = New Point(163, 94)
+        Button2.Margin = New Padding(2)
         Button2.Name = "Button2"
-        Button2.Size = New Size(140, 27)
+        Button2.Size = New Size(122, 20)
         Button2.TabIndex = 8
         Button2.Text = "Simpan"
         Button2.UseVisualStyleBackColor = True
         ' 
         ' TextBox1
         ' 
-        TextBox1.Location = New Point(681, 23)
-        TextBox1.Margin = New Padding(2, 2, 2, 2)
+        TextBox1.Location = New Point(596, 17)
+        TextBox1.Margin = New Padding(2)
         TextBox1.Name = "TextBox1"
-        TextBox1.Size = New Size(262, 27)
+        TextBox1.Size = New Size(230, 23)
         TextBox1.TabIndex = 7
         ' 
         ' ComboBox3
         ' 
         ComboBox3.FormattingEnabled = True
-        ComboBox3.Location = New Point(681, 73)
-        ComboBox3.Margin = New Padding(2, 2, 2, 2)
+        ComboBox3.Location = New Point(596, 55)
+        ComboBox3.Margin = New Padding(2)
         ComboBox3.Name = "ComboBox3"
-        ComboBox3.Size = New Size(262, 28)
+        ComboBox3.Size = New Size(230, 23)
         ComboBox3.TabIndex = 6
         ' 
         ' ComboBox2
         ' 
         ComboBox2.FormattingEnabled = True
-        ComboBox2.Location = New Point(211, 76)
-        ComboBox2.Margin = New Padding(2, 2, 2, 2)
+        ComboBox2.Location = New Point(185, 57)
+        ComboBox2.Margin = New Padding(2)
         ComboBox2.Name = "ComboBox2"
-        ComboBox2.Size = New Size(262, 28)
+        ComboBox2.Size = New Size(230, 23)
         ComboBox2.TabIndex = 5
         ' 
         ' ComboBox1
         ' 
         ComboBox1.FormattingEnabled = True
-        ComboBox1.Location = New Point(211, 23)
-        ComboBox1.Margin = New Padding(2, 2, 2, 2)
+        ComboBox1.Location = New Point(185, 17)
+        ComboBox1.Margin = New Padding(2)
         ComboBox1.Name = "ComboBox1"
-        ComboBox1.Size = New Size(262, 28)
+        ComboBox1.Size = New Size(230, 23)
         ComboBox1.TabIndex = 4
         ' 
         ' Label4
         ' 
         Label4.AutoSize = True
-        Label4.Location = New Point(518, 78)
+        Label4.Location = New Point(453, 58)
         Label4.Margin = New Padding(2, 0, 2, 0)
         Label4.Name = "Label4"
-        Label4.Size = New Size(120, 20)
+        Label4.Size = New Size(42, 15)
         Label4.TabIndex = 3
         Label4.Text = "Status:"
         ' 
         ' Label3
         ' 
         Label3.AutoSize = True
-        Label3.Location = New Point(518, 26)
+        Label3.Location = New Point(453, 20)
         Label3.Margin = New Padding(2, 0, 2, 0)
         Label3.Name = "Label3"
-        Label3.Size = New Size(91, 20)
+        Label3.Size = New Size(61, 15)
         Label3.TabIndex = 2
         Label3.Text = "Angkatan:"
         ' 
         ' Label2
         ' 
         Label2.AutoSize = True
-        Label2.Location = New Point(27, 78)
+        Label2.Location = New Point(24, 58)
         Label2.Margin = New Padding(2, 0, 2, 0)
         Label2.Name = "Label2"
-        Label2.Size = New Size(130, 20)
+        Label2.Size = New Size(86, 15)
         Label2.TabIndex = 1
         Label2.Text = "Program Studi:"
         ' 
         ' Label1
         ' 
         Label1.AutoSize = True
-        Label1.Location = New Point(27, 30)
+        Label1.Location = New Point(24, 22)
         Label1.Margin = New Padding(2, 0, 2, 0)
         Label1.Name = "Label1"
-        Label1.Size = New Size(47, 20)
+        Label1.Size = New Size(124, 15)
         Label1.TabIndex = 0
         Label1.Text = "Nama Kelas / Rombel:"
         ' 
@@ -566,63 +568,70 @@ Partial Class Admin
         TabPageMhs.Controls.Add(ButtonTambahMhs)
         TabPageMhs.Controls.Add(ButtoneditMhs)
         TabPageMhs.Controls.Add(PanelMhs)
-        TabPageMhs.Location = New Point(4, 29)
+        TabPageMhs.Location = New Point(4, 24)
+        TabPageMhs.Margin = New Padding(3, 2, 3, 2)
         TabPageMhs.Name = "TabPageMhs"
-        TabPageMhs.Padding = New Padding(3, 3, 3, 3)
-        TabPageMhs.Size = New Size(1030, 590)
+        TabPageMhs.Padding = New Padding(3, 2, 3, 2)
+        TabPageMhs.Size = New Size(900, 439)
         TabPageMhs.TabIndex = 1
         TabPageMhs.Text = "Daftar Mahasiswa"
         TabPageMhs.UseVisualStyleBackColor = True
         ' 
         ' TextBoxCariMhs
         ' 
-        TextBoxCariMhs.Location = New Point(22, 25)
+        TextBoxCariMhs.Location = New Point(19, 19)
+        TextBoxCariMhs.Margin = New Padding(3, 2, 3, 2)
         TextBoxCariMhs.Name = "TextBoxCariMhs"
         TextBoxCariMhs.PlaceholderText = "Cari Nama Mahasiswa"
-        TextBoxCariMhs.Size = New Size(295, 27)
+        TextBoxCariMhs.Size = New Size(259, 23)
         TextBoxCariMhs.TabIndex = 19
         ' 
         ' ButtonCariMhs
         ' 
-        ButtonCariMhs.Location = New Point(323, 24)
+        ButtonCariMhs.Location = New Point(283, 18)
+        ButtonCariMhs.Margin = New Padding(3, 2, 3, 2)
         ButtonCariMhs.Name = "ButtonCariMhs"
-        ButtonCariMhs.Size = New Size(68, 29)
+        ButtonCariMhs.Size = New Size(60, 22)
         ButtonCariMhs.TabIndex = 18
         ButtonCariMhs.Text = "Cari"
         ButtonCariMhs.UseVisualStyleBackColor = True
         ' 
         ' ButtonResetPw
         ' 
-        ButtonResetPw.Location = New Point(840, 232)
+        ButtonResetPw.Location = New Point(735, 174)
+        ButtonResetPw.Margin = New Padding(3, 2, 3, 2)
         ButtonResetPw.Name = "ButtonResetPw"
-        ButtonResetPw.Size = New Size(167, 29)
+        ButtonResetPw.Size = New Size(146, 22)
         ButtonResetPw.TabIndex = 17
         ButtonResetPw.Text = "Reset Password"
         ButtonResetPw.UseVisualStyleBackColor = True
         ' 
         ' ButtonHapusMhs
         ' 
-        ButtonHapusMhs.Location = New Point(840, 118)
+        ButtonHapusMhs.Location = New Point(735, 88)
+        ButtonHapusMhs.Margin = New Padding(3, 2, 3, 2)
         ButtonHapusMhs.Name = "ButtonHapusMhs"
-        ButtonHapusMhs.Size = New Size(167, 29)
+        ButtonHapusMhs.Size = New Size(146, 22)
         ButtonHapusMhs.TabIndex = 16
         ButtonHapusMhs.Text = "Hapus Mahasiswa"
         ButtonHapusMhs.UseVisualStyleBackColor = True
         ' 
         ' ButtonTambahMhs
         ' 
-        ButtonTambahMhs.Location = New Point(840, 63)
+        ButtonTambahMhs.Location = New Point(735, 47)
+        ButtonTambahMhs.Margin = New Padding(3, 2, 3, 2)
         ButtonTambahMhs.Name = "ButtonTambahMhs"
-        ButtonTambahMhs.Size = New Size(167, 29)
+        ButtonTambahMhs.Size = New Size(146, 22)
         ButtonTambahMhs.TabIndex = 15
         ButtonTambahMhs.Text = "Tambah Mahasiswa"
         ButtonTambahMhs.UseVisualStyleBackColor = True
         ' 
         ' ButtoneditMhs
         ' 
-        ButtoneditMhs.Location = New Point(840, 175)
+        ButtoneditMhs.Location = New Point(735, 131)
+        ButtoneditMhs.Margin = New Padding(3, 2, 3, 2)
         ButtoneditMhs.Name = "ButtoneditMhs"
-        ButtoneditMhs.Size = New Size(167, 29)
+        ButtoneditMhs.Size = New Size(146, 22)
         ButtoneditMhs.TabIndex = 14
         ButtoneditMhs.Text = "Edit Mahasiswa"
         ButtoneditMhs.UseVisualStyleBackColor = True
@@ -630,21 +639,20 @@ Partial Class Admin
         ' PanelMhs
         ' 
         PanelMhs.Controls.Add(ListViewMhs)
-        PanelMhs.Location = New Point(22, 63)
+        PanelMhs.Location = New Point(19, 47)
+        PanelMhs.Margin = New Padding(3, 2, 3, 2)
         PanelMhs.Name = "PanelMhs"
-        PanelMhs.Size = New Size(791, 508)
+        PanelMhs.Size = New Size(692, 381)
         PanelMhs.TabIndex = 13
         ' 
         ' ListViewMhs
         ' 
         ListViewMhs.Columns.AddRange(New ColumnHeader() {ColumnHeader1, ColumnHeader2, ColumnHeader3, ColumnHeader4, ColumnHeader5})
         ListViewMhs.Dock = DockStyle.Fill
-        ListViewItem10.Checked = True
-        ListViewItem10.StateImageIndex = 1
-        ListViewMhs.Items.AddRange(New ListViewItem() {ListViewItem10, ListViewItem11, ListViewItem12})
         ListViewMhs.Location = New Point(0, 0)
+        ListViewMhs.Margin = New Padding(3, 2, 3, 2)
         ListViewMhs.Name = "ListViewMhs"
-        ListViewMhs.Size = New Size(791, 508)
+        ListViewMhs.Size = New Size(692, 381)
         ListViewMhs.TabIndex = 4
         ListViewMhs.UseCompatibleStateImageBehavior = False
         ListViewMhs.View = View.Details
@@ -657,25 +665,21 @@ Partial Class Admin
         ' ColumnHeader2
         ' 
         ColumnHeader2.Text = "NIM"
-        ColumnHeader2.Width = 140
         ColumnHeader2.Width = 200
         ' 
         ' ColumnHeader3
         ' 
         ColumnHeader3.Text = "Nama Mahasiswa"
-        ColumnHeader3.Width = 260
         ColumnHeader3.Width = 150
         ' 
         ' ColumnHeader4
         ' 
         ColumnHeader4.Text = "Kelas"
-        ColumnHeader4.Width = 120
         ColumnHeader4.Width = 240
         ' 
         ' ColumnHeader5
         ' 
         ColumnHeader5.Text = "Status Akun"
-        ColumnHeader5.Width = 120
         ColumnHeader5.Width = 160
         ' 
         ' TabControl
@@ -685,10 +689,11 @@ Partial Class Admin
         TabControl.Controls.Add(TabPageDosen)
         TabControl.Controls.Add(TabPageSetup)
         TabControl.Controls.Add(TabPageRekap)
-        TabControl.Location = New Point(12, 118)
+        TabControl.Location = New Point(10, 88)
+        TabControl.Margin = New Padding(3, 2, 3, 2)
         TabControl.Name = "TabControl"
         TabControl.SelectedIndex = 0
-        TabControl.Size = New Size(1038, 623)
+        TabControl.Size = New Size(908, 467)
         TabControl.TabIndex = 0
         ' 
         ' MySqlCommand1
@@ -700,9 +705,9 @@ Partial Class Admin
         ' 
         ' Admin
         ' 
-        AutoScaleDimensions = New SizeF(8F, 20F)
+        AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
-        ClientSize = New Size(1062, 753)
+        ClientSize = New Size(929, 565)
         Controls.Add(LabelSubtitle)
         Controls.Add(LabelTitle)
         Controls.Add(ButtonAkun)
@@ -710,6 +715,7 @@ Partial Class Admin
         Controls.Add(LabelHeader)
         Controls.Add(MenuStrip1)
         Controls.Add(TabControl)
+        Margin = New Padding(3, 2, 3, 2)
         Name = "Admin"
         Text = "Admin - EDOM By Tandain"
         MenuStrip1.ResumeLayout(False)
@@ -719,7 +725,6 @@ Partial Class Admin
         PanelDosen.ResumeLayout(False)
         TabPageKelas.ResumeLayout(False)
         TabPageKelas.PerformLayout()
-        
         GroupBox1.ResumeLayout(False)
         GroupBox1.PerformLayout()
         TabPageMhs.ResumeLayout(False)

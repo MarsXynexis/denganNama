@@ -75,9 +75,7 @@ Partial Class Dosen
         GroupBoxAI.SuspendLayout()
         GroupBoxDetail.SuspendLayout()
         SuspendLayout()
-        ' 
-        ' MenuStrip1
-        ' 
+
         MenuStrip1.ImageScalingSize = New Size(20, 20)
         MenuStrip1.Items.AddRange(New ToolStripItem() {FileToolStripMenuItem})
         MenuStrip1.Location = New Point(0, 0)
@@ -85,34 +83,24 @@ Partial Class Dosen
         MenuStrip1.Size = New Size(1062, 28)
         MenuStrip1.TabIndex = 0
         MenuStrip1.Text = "MenuStrip1"
-        ' 
-        ' FileToolStripMenuItem
-        ' 
+
         FileToolStripMenuItem.DropDownItems.AddRange(New ToolStripItem() {AkunSayaToolStripMenuItem, LogOutToolStripMenuItem, ExitToolStripMenuItem})
         FileToolStripMenuItem.Name = "FileToolStripMenuItem"
         FileToolStripMenuItem.Size = New Size(46, 24)
         FileToolStripMenuItem.Text = "File"
-        ' 
-        ' AkunSayaToolStripMenuItem
-        ' 
+
         AkunSayaToolStripMenuItem.Name = "AkunSayaToolStripMenuItem"
         AkunSayaToolStripMenuItem.Size = New Size(160, 26)
         AkunSayaToolStripMenuItem.Text = "Akun Saya"
-        ' 
-        ' LogOutToolStripMenuItem
-        ' 
+
         LogOutToolStripMenuItem.Name = "LogOutToolStripMenuItem"
         LogOutToolStripMenuItem.Size = New Size(160, 26)
         LogOutToolStripMenuItem.Text = "Log Out"
-        ' 
-        ' ExitToolStripMenuItem
-        ' 
+
         ExitToolStripMenuItem.Name = "ExitToolStripMenuItem"
         ExitToolStripMenuItem.Size = New Size(160, 26)
         ExitToolStripMenuItem.Text = "Exit"
-        ' 
-        ' LabelTitle
-        ' 
+
         LabelTitle.AutoSize = True
         LabelTitle.Font = New Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         LabelTitle.Location = New Point(16, 38)
@@ -120,46 +108,37 @@ Partial Class Dosen
         LabelTitle.Size = New Size(593, 31)
         LabelTitle.TabIndex = 1
         LabelTitle.Text = "SISTEM EVALUASI DOSEN OLEH MAHASISWA (EDOM)"
-        ' 
-        ' LabelSubtitle
-        ' 
+
         LabelSubtitle.AutoSize = True
         LabelSubtitle.Font = New Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         LabelSubtitle.Location = New Point(18, 70)
         LabelSubtitle.Name = "LabelSubtitle"
-        LabelSubtitle.Size = New Size(410, 20)
+        LabelSubtitle.Size = New Size(405, 20)
         LabelSubtitle.TabIndex = 2
-        LabelSubtitle.Text = "Panel Evaluasi & Capaian Kinerja Pengajaran Dosen Pengampu"
-        ' 
-        ' LabelHeader
-        ' 
+        LabelSubtitle.Text = "Panel Evaluasi dan Capaian Kinerja Pengajaran Dosen Pengampu"
+        LabelSubtitle.UseMnemonic = False
+
         LabelHeader.AutoSize = True
-        LabelHeader.Location = New Point(660, 38)
+        LabelHeader.Location = New Point(650, 38)
         LabelHeader.Name = "LabelHeader"
-        LabelHeader.Size = New Size(207, 60)
+        LabelHeader.Size = New Size(280, 60)
         LabelHeader.TabIndex = 3
-        LabelHeader.Text = "Dosen: -" & vbCrLf & "NIP: -" & vbCrLf & "Status: Dosen Pengampu Aktif"
-        ' 
-        ' ButtonAkun
-        ' 
+        LabelHeader.Text = "Nama: -" & vbCrLf & "Jurusan: Teknik Informatika dan Komputer" & vbCrLf & "NIP: -"
+
         ButtonAkun.Location = New Point(945, 38)
         ButtonAkun.Name = "ButtonAkun"
         ButtonAkun.Size = New Size(101, 29)
         ButtonAkun.TabIndex = 4
         ButtonAkun.Text = "Akun Saya"
         ButtonAkun.UseVisualStyleBackColor = True
-        ' 
-        ' ButtonLogout
-        ' 
+
         ButtonLogout.Location = New Point(945, 70)
         ButtonLogout.Name = "ButtonLogout"
         ButtonLogout.Size = New Size(101, 29)
         ButtonLogout.TabIndex = 5
         ButtonLogout.Text = "Logout"
         ButtonLogout.UseVisualStyleBackColor = True
-        ' 
-        ' GroupBoxFilter
-        ' 
+
         GroupBoxFilter.Controls.Add(LabelSemester)
         GroupBoxFilter.Controls.Add(ComboBoxSemester)
         GroupBoxFilter.Controls.Add(LabelKelas)
@@ -171,54 +150,42 @@ Partial Class Dosen
         GroupBoxFilter.TabIndex = 6
         GroupBoxFilter.TabStop = False
         GroupBoxFilter.Text = "Filter Evaluasi Kinerja"
-        ' 
-        ' LabelSemester
-        ' 
+
         LabelSemester.AutoSize = True
         LabelSemester.Location = New Point(15, 28)
         LabelSemester.Name = "LabelSemester"
-        LabelSemester.Size = New Size(127, 20)
+        LabelSemester.Size = New Size(130, 20)
         LabelSemester.TabIndex = 0
         LabelSemester.Text = "Periode Semester:"
-        ' 
-        ' ComboBoxSemester
-        ' 
+
         ComboBoxSemester.DropDownStyle = ComboBoxStyle.DropDownList
         ComboBoxSemester.FormattingEnabled = True
         ComboBoxSemester.Location = New Point(150, 24)
         ComboBoxSemester.Name = "ComboBoxSemester"
         ComboBoxSemester.Size = New Size(220, 28)
         ComboBoxSemester.TabIndex = 1
-        ' 
-        ' LabelKelas
-        ' 
+
         LabelKelas.AutoSize = True
         LabelKelas.Location = New Point(395, 28)
         LabelKelas.Name = "LabelKelas"
-        LabelKelas.Size = New Size(84, 20)
+        LabelKelas.Size = New Size(47, 20)
         LabelKelas.TabIndex = 2
-        LabelKelas.Text = "Filter Kelas:"
-        ' 
-        ' ComboBoxKelas
-        ' 
+        LabelKelas.Text = "Kelas:"
+
         ComboBoxKelas.DropDownStyle = ComboBoxStyle.DropDownList
         ComboBoxKelas.FormattingEnabled = True
         ComboBoxKelas.Location = New Point(490, 24)
         ComboBoxKelas.Name = "ComboBoxKelas"
         ComboBoxKelas.Size = New Size(190, 28)
         ComboBoxKelas.TabIndex = 3
-        ' 
-        ' ButtonTampilkan
-        ' 
+
         ButtonTampilkan.Location = New Point(700, 23)
         ButtonTampilkan.Name = "ButtonTampilkan"
         ButtonTampilkan.Size = New Size(110, 30)
         ButtonTampilkan.TabIndex = 4
         ButtonTampilkan.Text = "Tampilkan"
         ButtonTampilkan.UseVisualStyleBackColor = True
-        ' 
-        ' GroupBoxKompetensi
-        ' 
+
         GroupBoxKompetensi.Controls.Add(PanelPedagogik)
         GroupBoxKompetensi.Controls.Add(PanelProfesional)
         GroupBoxKompetensi.Controls.Add(PanelKepribadian)
@@ -229,9 +196,7 @@ Partial Class Dosen
         GroupBoxKompetensi.TabIndex = 7
         GroupBoxKompetensi.TabStop = False
         GroupBoxKompetensi.Text = "Rata-rata 4 Pilar Kompetensi (Skala 1 - 5)"
-        ' 
-        ' PanelPedagogik
-        ' 
+
         PanelPedagogik.BorderStyle = BorderStyle.FixedSingle
         PanelPedagogik.Controls.Add(LabelJudulPedagogik)
         PanelPedagogik.Controls.Add(LabelNilaiPedagogik)
@@ -239,9 +204,7 @@ Partial Class Dosen
         PanelPedagogik.Name = "PanelPedagogik"
         PanelPedagogik.Size = New Size(135, 110)
         PanelPedagogik.TabIndex = 0
-        ' 
-        ' LabelJudulPedagogik
-        ' 
+
         LabelJudulPedagogik.Dock = DockStyle.Top
         LabelJudulPedagogik.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         LabelJudulPedagogik.Location = New Point(0, 0)
@@ -250,20 +213,16 @@ Partial Class Dosen
         LabelJudulPedagogik.TabIndex = 0
         LabelJudulPedagogik.Text = "Kompetensi Pedagogik"
         LabelJudulPedagogik.TextAlign = ContentAlignment.MiddleCenter
-        ' 
-        ' LabelNilaiPedagogik
-        ' 
+
         LabelNilaiPedagogik.Dock = DockStyle.Fill
         LabelNilaiPedagogik.Font = New Font("Segoe UI", 16.2F, FontStyle.Bold)
-        LabelNilaiPedagogik.Location = New Point(0, 0)
+        LabelNilaiPedagogik.Location = New Point(0, 40)
         LabelNilaiPedagogik.Name = "LabelNilaiPedagogik"
-        LabelNilaiPedagogik.Size = New Size(133, 108)
+        LabelNilaiPedagogik.Size = New Size(133, 68)
         LabelNilaiPedagogik.TabIndex = 1
         LabelNilaiPedagogik.Text = "0.00"
         LabelNilaiPedagogik.TextAlign = ContentAlignment.MiddleCenter
-        ' 
-        ' PanelProfesional
-        ' 
+
         PanelProfesional.BorderStyle = BorderStyle.FixedSingle
         PanelProfesional.Controls.Add(LabelJudulProfesional)
         PanelProfesional.Controls.Add(LabelNilaiProfesional)
@@ -271,9 +230,7 @@ Partial Class Dosen
         PanelProfesional.Name = "PanelProfesional"
         PanelProfesional.Size = New Size(135, 110)
         PanelProfesional.TabIndex = 1
-        ' 
-        ' LabelJudulProfesional
-        ' 
+
         LabelJudulProfesional.Dock = DockStyle.Top
         LabelJudulProfesional.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         LabelJudulProfesional.Location = New Point(0, 0)
@@ -282,20 +239,16 @@ Partial Class Dosen
         LabelJudulProfesional.TabIndex = 0
         LabelJudulProfesional.Text = "Kompetensi Profesional"
         LabelJudulProfesional.TextAlign = ContentAlignment.MiddleCenter
-        ' 
-        ' LabelNilaiProfesional
-        ' 
+
         LabelNilaiProfesional.Dock = DockStyle.Fill
         LabelNilaiProfesional.Font = New Font("Segoe UI", 16.2F, FontStyle.Bold)
-        LabelNilaiProfesional.Location = New Point(0, 0)
+        LabelNilaiProfesional.Location = New Point(0, 40)
         LabelNilaiProfesional.Name = "LabelNilaiProfesional"
-        LabelNilaiProfesional.Size = New Size(133, 108)
+        LabelNilaiProfesional.Size = New Size(133, 68)
         LabelNilaiProfesional.TabIndex = 1
         LabelNilaiProfesional.Text = "0.00"
         LabelNilaiProfesional.TextAlign = ContentAlignment.MiddleCenter
-        ' 
-        ' PanelKepribadian
-        ' 
+
         PanelKepribadian.BorderStyle = BorderStyle.FixedSingle
         PanelKepribadian.Controls.Add(LabelJudulKepribadian)
         PanelKepribadian.Controls.Add(LabelNilaiKepribadian)
@@ -303,9 +256,7 @@ Partial Class Dosen
         PanelKepribadian.Name = "PanelKepribadian"
         PanelKepribadian.Size = New Size(135, 110)
         PanelKepribadian.TabIndex = 2
-        ' 
-        ' LabelJudulKepribadian
-        ' 
+
         LabelJudulKepribadian.Dock = DockStyle.Top
         LabelJudulKepribadian.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         LabelJudulKepribadian.Location = New Point(0, 0)
@@ -314,20 +265,16 @@ Partial Class Dosen
         LabelJudulKepribadian.TabIndex = 0
         LabelJudulKepribadian.Text = "Kompetensi Kepribadian"
         LabelJudulKepribadian.TextAlign = ContentAlignment.MiddleCenter
-        ' 
-        ' LabelNilaiKepribadian
-        ' 
+
         LabelNilaiKepribadian.Dock = DockStyle.Fill
         LabelNilaiKepribadian.Font = New Font("Segoe UI", 16.2F, FontStyle.Bold)
-        LabelNilaiKepribadian.Location = New Point(0, 0)
+        LabelNilaiKepribadian.Location = New Point(0, 40)
         LabelNilaiKepribadian.Name = "LabelNilaiKepribadian"
-        LabelNilaiKepribadian.Size = New Size(133, 108)
+        LabelNilaiKepribadian.Size = New Size(133, 68)
         LabelNilaiKepribadian.TabIndex = 1
         LabelNilaiKepribadian.Text = "0.00"
         LabelNilaiKepribadian.TextAlign = ContentAlignment.MiddleCenter
-        ' 
-        ' PanelSosial
-        ' 
+
         PanelSosial.BorderStyle = BorderStyle.FixedSingle
         PanelSosial.Controls.Add(LabelJudulSosial)
         PanelSosial.Controls.Add(LabelNilaiSosial)
@@ -335,9 +282,7 @@ Partial Class Dosen
         PanelSosial.Name = "PanelSosial"
         PanelSosial.Size = New Size(135, 110)
         PanelSosial.TabIndex = 3
-        ' 
-        ' LabelJudulSosial
-        ' 
+
         LabelJudulSosial.Dock = DockStyle.Top
         LabelJudulSosial.Font = New Font("Segoe UI Semibold", 9F, FontStyle.Bold)
         LabelJudulSosial.Location = New Point(0, 0)
@@ -346,20 +291,16 @@ Partial Class Dosen
         LabelJudulSosial.TabIndex = 0
         LabelJudulSosial.Text = "Kompetensi Sosial"
         LabelJudulSosial.TextAlign = ContentAlignment.MiddleCenter
-        ' 
-        ' LabelNilaiSosial
-        ' 
+
         LabelNilaiSosial.Dock = DockStyle.Fill
         LabelNilaiSosial.Font = New Font("Segoe UI", 16.2F, FontStyle.Bold)
-        LabelNilaiSosial.Location = New Point(0, 0)
+        LabelNilaiSosial.Location = New Point(0, 40)
         LabelNilaiSosial.Name = "LabelNilaiSosial"
-        LabelNilaiSosial.Size = New Size(133, 108)
+        LabelNilaiSosial.Size = New Size(133, 68)
         LabelNilaiSosial.TabIndex = 1
         LabelNilaiSosial.Text = "0.00"
         LabelNilaiSosial.TextAlign = ContentAlignment.MiddleCenter
-        ' 
-        ' GroupBoxAI
-        ' 
+
         GroupBoxAI.Controls.Add(LabelSkorAkhirJudul)
         GroupBoxAI.Controls.Add(LabelSkorAkhirNilai)
         GroupBoxAI.Controls.Add(LabelPredikatJudul)
@@ -372,37 +313,29 @@ Partial Class Dosen
         GroupBoxAI.TabIndex = 8
         GroupBoxAI.TabStop = False
         GroupBoxAI.Text = "Hasil Evaluasi"
-        ' 
-        ' LabelSkorAkhirJudul
-        ' 
+
         LabelSkorAkhirJudul.AutoSize = True
         LabelSkorAkhirJudul.Location = New Point(15, 28)
         LabelSkorAkhirJudul.Name = "LabelSkorAkhirJudul"
-        LabelSkorAkhirJudul.Size = New Size(79, 20)
+        LabelSkorAkhirJudul.Size = New Size(81, 20)
         LabelSkorAkhirJudul.TabIndex = 0
         LabelSkorAkhirJudul.Text = "Skor Akhir:"
-        ' 
-        ' LabelSkorAkhirNilai
-        ' 
+
         LabelSkorAkhirNilai.AutoSize = True
-        LabelSkorAkhirNilai.Font = New Font("Segoe UI", 12F, FontStyle.Bold)
+        LabelSkorAkhirNilai.Font = New Font("Segoe UI", 12.0F, FontStyle.Bold)
         LabelSkorAkhirNilai.Location = New Point(100, 24)
         LabelSkorAkhirNilai.Name = "LabelSkorAkhirNilai"
-        LabelSkorAkhirNilai.Size = New Size(65, 28)
+        LabelSkorAkhirNilai.Size = New Size(62, 28)
         LabelSkorAkhirNilai.TabIndex = 1
         LabelSkorAkhirNilai.Text = "00.00"
-        ' 
-        ' LabelPredikatJudul
-        ' 
+
         LabelPredikatJudul.AutoSize = True
         LabelPredikatJudul.Location = New Point(180, 28)
         LabelPredikatJudul.Name = "LabelPredikatJudul"
         LabelPredikatJudul.Size = New Size(66, 20)
         LabelPredikatJudul.TabIndex = 2
         LabelPredikatJudul.Text = "Predikat:"
-        ' 
-        ' LabelPredikatNilai
-        ' 
+
         LabelPredikatNilai.AutoSize = True
         LabelPredikatNilai.Font = New Font("Segoe UI Semibold", 10.2F, FontStyle.Bold)
         LabelPredikatNilai.Location = New Point(250, 26)
@@ -410,19 +343,15 @@ Partial Class Dosen
         LabelPredikatNilai.Size = New Size(17, 23)
         LabelPredikatNilai.TabIndex = 3
         LabelPredikatNilai.Text = "-"
-        ' 
-        ' LabelRekomendasiJudul
-        ' 
+
         LabelRekomendasiJudul.AutoSize = True
         LabelRekomendasiJudul.Location = New Point(15, 60)
         LabelRekomendasiJudul.Name = "LabelRekomendasiJudul"
-        LabelRekomendasiJudul.Size = New Size(101, 20)
+        LabelRekomendasiJudul.Size = New Size(100, 20)
         LabelRekomendasiJudul.TabIndex = 4
         LabelRekomendasiJudul.Text = "Rekomendasi:"
-        ' 
-        ' TextBoxRekomendasi
-        ' 
-        TextBoxRekomendasi.BackColor = SystemColors.Window
+
+        TextBoxRekomendasi.BackColor = SystemColors.Control
         TextBoxRekomendasi.Location = New Point(15, 85)
         TextBoxRekomendasi.Multiline = True
         TextBoxRekomendasi.Name = "TextBoxRekomendasi"
@@ -430,19 +359,15 @@ Partial Class Dosen
         TextBoxRekomendasi.ScrollBars = ScrollBars.Vertical
         TextBoxRekomendasi.Size = New Size(365, 55)
         TextBoxRekomendasi.TabIndex = 5
-        ' 
-        ' GroupBoxDetail
-        ' 
+
         GroupBoxDetail.Controls.Add(ListViewDetail)
         GroupBoxDetail.Location = New Point(18, 345)
         GroupBoxDetail.Name = "GroupBoxDetail"
         GroupBoxDetail.Size = New Size(1028, 320)
         GroupBoxDetail.TabIndex = 9
         GroupBoxDetail.TabStop = False
-        GroupBoxDetail.Text = "Rincian Evaluasi per Mata Kuliah & Kelas"
-        ' 
-        ' ListViewDetail
-        ' 
+        GroupBoxDetail.Text = "Rincian Evaluasi per Mata Kuliah dan Kelas"
+
         ListViewDetail.Columns.AddRange(New ColumnHeader() {ColNo, ColMatkul, ColKelas, ColSks, ColPed, ColProf, ColKep, ColSos, ColAkhir, ColPredikat})
         ListViewDetail.Dock = DockStyle.Fill
         ListViewDetail.FullRowSelect = True
@@ -454,59 +379,37 @@ Partial Class Dosen
         ListViewDetail.TabIndex = 0
         ListViewDetail.UseCompatibleStateImageBehavior = False
         ListViewDetail.View = View.Details
-        ' 
-        ' ColNo
-        ' 
+
         ColNo.Text = "No"
         ColNo.Width = 40
-        ' 
-        ' ColMatkul
-        ' 
+
         ColMatkul.Text = "Mata Kuliah"
-        ColMatkul.Width = 220
-        ' 
-        ' ColKelas
-        ' 
+        ColMatkul.Width = 200
+
         ColKelas.Text = "Kelas"
         ColKelas.Width = 80
-        ' 
-        ' ColSks
-        ' 
+
         ColSks.Text = "SKS"
-        ColSks.Width = 50
-        ' 
-        ' ColPed
-        ' 
+        ColSks.Width = 55
+
         ColPed.Text = "Pedagogik"
-        ColPed.Width = 95
-        ' 
-        ' ColProf
-        ' 
+        ColPed.Width = 90
+
         ColProf.Text = "Profesional"
-        ColProf.Width = 95
-        ' 
-        ' ColKep
-        ' 
+        ColProf.Width = 90
+
         ColKep.Text = "Kepribadian"
-        ColKep.Width = 95
-        ' 
-        ' ColSos
-        ' 
+        ColKep.Width = 90
+
         ColSos.Text = "Sosial"
-        ColSos.Width = 95
-        ' 
-        ' ColAkhir
-        ' 
+        ColSos.Width = 90
+
         ColAkhir.Text = "Skor Akhir"
-        ColAkhir.Width = 95
-        ' 
-        ' ColPredikat
-        ' 
+        ColAkhir.Width = 90
+
         ColPredikat.Text = "Predikat"
-        ColPredikat.Width = 120
-        ' 
-        ' Dosen
-        ' 
+        ColPredikat.Width = 130
+
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(1062, 680)
