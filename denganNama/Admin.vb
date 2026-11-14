@@ -593,4 +593,8 @@ Public Class Admin
     Private Sub ListViewMhs_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ListViewMhs.SelectedIndexChanged
 
     End Sub
+
+    Private Sub ComboBox4_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox4.SelectedIndexChanged
+
+    End Sub
 End Class

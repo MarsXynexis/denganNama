@@ -37,6 +37,13 @@ Partial Class Admin
         LabelSubtitle = New Label()
         TabPageRekap = New TabPage()
         TabPageSetup = New TabPage()
+        btnHapusData = New Button()
+        btnEditPertanyaan = New Button()
+        btnAddPertanyaan = New Button()
+        ListView1 = New ListView()
+        ColumnHeader8 = New ColumnHeader()
+        ColumnHeader11 = New ColumnHeader()
+        ColumnHeader12 = New ColumnHeader()
         TabPageDosen = New TabPage()
         TextBoxCariDosen = New TextBox()
         ButtonCariDosen = New Button()
@@ -89,7 +96,10 @@ Partial Class Admin
         ColumnHeader5 = New ColumnHeader()
         TabControl = New TabControl()
         MySqlCommand1 = New MySql.Data.MySqlClient.MySqlCommand()
+        ComboBox4 = New ComboBox()
+        Label5 = New Label()
         MenuStrip1.SuspendLayout()
+        TabPageSetup.SuspendLayout()
         TabPageDosen.SuspendLayout()
         PanelDosen.SuspendLayout()
         TabPageKelas.SuspendLayout()
@@ -186,7 +196,7 @@ Partial Class Admin
         ' LabelTitle
         ' 
         LabelTitle.AutoSize = True
-        LabelTitle.Font = New Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point)
+        LabelTitle.Font = New Font("Segoe UI", 13.8F, FontStyle.Bold)
         LabelTitle.Location = New Point(10, 28)
         LabelTitle.Name = "LabelTitle"
         LabelTitle.Size = New Size(494, 25)
@@ -196,7 +206,7 @@ Partial Class Admin
         ' LabelSubtitle
         ' 
         LabelSubtitle.AutoSize = True
-        LabelSubtitle.Font = New Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point)
+        LabelSubtitle.Font = New Font("Segoe UI", 9F)
         LabelSubtitle.Location = New Point(14, 52)
         LabelSubtitle.Name = "LabelSubtitle"
         LabelSubtitle.Size = New Size(331, 15)
@@ -216,6 +226,12 @@ Partial Class Admin
         ' 
         ' TabPageSetup
         ' 
+        TabPageSetup.Controls.Add(Label5)
+        TabPageSetup.Controls.Add(ComboBox4)
+        TabPageSetup.Controls.Add(btnHapusData)
+        TabPageSetup.Controls.Add(btnEditPertanyaan)
+        TabPageSetup.Controls.Add(btnAddPertanyaan)
+        TabPageSetup.Controls.Add(ListView1)
         TabPageSetup.Location = New Point(4, 24)
         TabPageSetup.Margin = New Padding(3, 2, 3, 2)
         TabPageSetup.Name = "TabPageSetup"
@@ -224,6 +240,57 @@ Partial Class Admin
         TabPageSetup.TabIndex = 4
         TabPageSetup.Text = "Setup EDOM"
         TabPageSetup.UseVisualStyleBackColor = True
+        ' 
+        ' btnHapusData
+        ' 
+        btnHapusData.Location = New Point(527, 101)
+        btnHapusData.Name = "btnHapusData"
+        btnHapusData.Size = New Size(120, 23)
+        btnHapusData.TabIndex = 4
+        btnHapusData.Text = "Hapus Data"
+        btnHapusData.UseVisualStyleBackColor = True
+        ' 
+        ' btnEditPertanyaan
+        ' 
+        btnEditPertanyaan.Location = New Point(527, 72)
+        btnEditPertanyaan.Name = "btnEditPertanyaan"
+        btnEditPertanyaan.Size = New Size(120, 23)
+        btnEditPertanyaan.TabIndex = 3
+        btnEditPertanyaan.Text = "Edit Data"
+        btnEditPertanyaan.UseVisualStyleBackColor = True
+        ' 
+        ' btnAddPertanyaan
+        ' 
+        btnAddPertanyaan.Location = New Point(527, 43)
+        btnAddPertanyaan.Name = "btnAddPertanyaan"
+        btnAddPertanyaan.Size = New Size(120, 23)
+        btnAddPertanyaan.TabIndex = 2
+        btnAddPertanyaan.Text = "Tambah Data"
+        btnAddPertanyaan.UseVisualStyleBackColor = True
+        ' 
+        ' ListView1
+        ' 
+        ListView1.Columns.AddRange(New ColumnHeader() {ColumnHeader8, ColumnHeader11, ColumnHeader12})
+        ListView1.Location = New Point(42, 43)
+        ListView1.Name = "ListView1"
+        ListView1.Size = New Size(448, 213)
+        ListView1.TabIndex = 0
+        ListView1.UseCompatibleStateImageBehavior = False
+        ListView1.View = View.Details
+        ' 
+        ' ColumnHeader8
+        ' 
+        ColumnHeader8.Text = "No"
+        ' 
+        ' ColumnHeader11
+        ' 
+        ColumnHeader11.Text = "Kategori Kompetensi"
+        ColumnHeader11.Width = 130
+        ' 
+        ' ColumnHeader12
+        ' 
+        ColumnHeader12.Text = "Pertanyaan"
+        ColumnHeader12.Width = 200
         ' 
         ' TabPageDosen
         ' 
@@ -703,6 +770,23 @@ Partial Class Admin
         MySqlCommand1.EnableCaching = False
         MySqlCommand1.Transaction = Nothing
         ' 
+        ' ComboBox4
+        ' 
+        ComboBox4.FormattingEnabled = True
+        ComboBox4.Location = New Point(728, 44)
+        ComboBox4.Name = "ComboBox4"
+        ComboBox4.Size = New Size(140, 23)
+        ComboBox4.TabIndex = 5
+        ' 
+        ' Label5
+        ' 
+        Label5.AutoSize = True
+        Label5.Location = New Point(728, 26)
+        Label5.Name = "Label5"
+        Label5.Size = New Size(96, 15)
+        Label5.TabIndex = 6
+        Label5.Text = "Tahun Akademik"
+        ' 
         ' Admin
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
@@ -720,6 +804,8 @@ Partial Class Admin
         Text = "Admin - EDOM By Tandain"
         MenuStrip1.ResumeLayout(False)
         MenuStrip1.PerformLayout()
+        TabPageSetup.ResumeLayout(False)
+        TabPageSetup.PerformLayout()
         TabPageDosen.ResumeLayout(False)
         TabPageDosen.PerformLayout()
         PanelDosen.ResumeLayout(False)
@@ -801,4 +887,13 @@ Partial Class Admin
     Friend WithEvents colKelasStatus As ColumnHeader
     Friend WithEvents Button6 As Button
     Friend WithEvents MySqlCommand1 As MySql.Data.MySqlClient.MySqlCommand
+    Friend WithEvents ListView1 As ListView
+    Friend WithEvents ColumnHeader8 As ColumnHeader
+    Friend WithEvents ColumnHeader11 As ColumnHeader
+    Friend WithEvents ColumnHeader12 As ColumnHeader
+    Friend WithEvents btnEditPertanyaan As Button
+    Friend WithEvents btnAddPertanyaan As Button
+    Friend WithEvents btnHapusData As Button
+    Friend WithEvents Label5 As Label
+    Friend WithEvents ComboBox4 As ComboBox
 End Class
