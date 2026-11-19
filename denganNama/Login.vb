@@ -29,7 +29,7 @@ Public Class Login
             Using conn As MySqlConnection = db.GetConnection()
                 If conn Is Nothing Then Exit Sub
 
-                Dim query As String = "SELECT id, username, password, nama, role, id_kelas FROM users WHERE username = @username AND (password = @password OR password = SHA2(@password, 256)) LIMIT 1"
+                Dim query As String = "SELECT id, username, password, nama, role, id_kelas FROM users WHERE username = @username AND aktif = TRUE AND (password = @password OR password = SHA2(@password, 256)) LIMIT 1"
 
                 Using cmd As New MySqlCommand(query, conn)
                     cmd.Parameters.AddWithValue("@username", txtUsername.Text.Trim())

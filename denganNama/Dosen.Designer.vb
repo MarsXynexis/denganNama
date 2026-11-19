@@ -65,6 +65,7 @@ Partial Class Dosen
         ColSos = New ColumnHeader()
         ColAkhir = New ColumnHeader()
         ColPredikat = New ColumnHeader()
+        ColRekomendasi = New ColumnHeader()
         MenuStrip1.SuspendLayout()
         GroupBoxFilter.SuspendLayout()
         GroupBoxKompetensi.SuspendLayout()
@@ -195,7 +196,7 @@ Partial Class Dosen
         GroupBoxKompetensi.Size = New Size(620, 155)
         GroupBoxKompetensi.TabIndex = 7
         GroupBoxKompetensi.TabStop = False
-        GroupBoxKompetensi.Text = "Rata-rata 4 Pilar Kompetensi (Skala 1 - 5)"
+        GroupBoxKompetensi.Text = "Capaian 4 Pilar Kompetensi (Skala 0 - 100)"
 
         PanelPedagogik.BorderStyle = BorderStyle.FixedSingle
         PanelPedagogik.Controls.Add(LabelJudulPedagogik)
@@ -368,7 +369,7 @@ Partial Class Dosen
         GroupBoxDetail.TabStop = False
         GroupBoxDetail.Text = "Rincian Evaluasi per Mata Kuliah dan Kelas"
 
-        ListViewDetail.Columns.AddRange(New ColumnHeader() {ColNo, ColMatkul, ColKelas, ColSks, ColPed, ColProf, ColKep, ColSos, ColAkhir, ColPredikat})
+        ListViewDetail.Columns.AddRange(New ColumnHeader() {ColNo, ColMatkul, ColKelas, ColSks, ColPed, ColProf, ColKep, ColSos, ColAkhir, ColPredikat, ColRekomendasi})
         ListViewDetail.Dock = DockStyle.Fill
         ListViewDetail.FullRowSelect = True
         ListViewDetail.GridLines = True
@@ -381,34 +382,37 @@ Partial Class Dosen
         ListViewDetail.View = View.Details
 
         ColNo.Text = "No"
-        ColNo.Width = 40
+        ColNo.Width = 36
 
         ColMatkul.Text = "Mata Kuliah"
-        ColMatkul.Width = 200
+        ColMatkul.Width = 165
 
         ColKelas.Text = "Kelas"
-        ColKelas.Width = 80
+        ColKelas.Width = 65
 
         ColSks.Text = "SKS"
-        ColSks.Width = 55
+        ColSks.Width = 45
 
         ColPed.Text = "Pedagogik"
-        ColPed.Width = 90
+        ColPed.Width = 72
 
         ColProf.Text = "Profesional"
-        ColProf.Width = 90
+        ColProf.Width = 72
 
         ColKep.Text = "Kepribadian"
-        ColKep.Width = 90
+        ColKep.Width = 72
 
         ColSos.Text = "Sosial"
-        ColSos.Width = 90
+        ColSos.Width = 68
 
         ColAkhir.Text = "Skor Akhir"
-        ColAkhir.Width = 90
+        ColAkhir.Width = 75
 
         ColPredikat.Text = "Predikat"
-        ColPredikat.Width = 130
+        ColPredikat.Width = 95
+
+        ColRekomendasi.Text = "Rekomendasi"
+        ColRekomendasi.Width = 230
 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
@@ -493,4 +497,5 @@ Partial Class Dosen
     Friend WithEvents ColSos As ColumnHeader
     Friend WithEvents ColAkhir As ColumnHeader
     Friend WithEvents ColPredikat As ColumnHeader
+    Friend WithEvents ColRekomendasi As ColumnHeader
 End Class

@@ -40,6 +40,7 @@ Partial Class DetailKelas
         GroupBoxPenugasan = New GroupBox()
         LabelMatkul = New Label()
         ComboBoxMatkul = New ComboBox()
+        ButtonTambahMatkul = New Button()
         LabelDosen = New Label()
         ComboBoxDosen = New ComboBox()
         LabelPeriode = New Label()
@@ -224,11 +225,12 @@ Partial Class DetailKelas
         TabPageMatkul.Padding = New Padding(4)
         TabPageMatkul.Size = New Size(1056, 547)
         TabPageMatkul.TabIndex = 1
-        TabPageMatkul.Text = "Mata Kuliah & Dosen Pengampu"
+        TabPageMatkul.Text = "Mata Kuliah dan Dosen Pengampu"
         TabPageMatkul.UseVisualStyleBackColor = True
 
         GroupBoxPenugasan.Controls.Add(LabelMatkul)
         GroupBoxPenugasan.Controls.Add(ComboBoxMatkul)
+        GroupBoxPenugasan.Controls.Add(ButtonTambahMatkul)
         GroupBoxPenugasan.Controls.Add(LabelDosen)
         GroupBoxPenugasan.Controls.Add(ComboBoxDosen)
         GroupBoxPenugasan.Controls.Add(LabelPeriode)
@@ -242,7 +244,7 @@ Partial Class DetailKelas
         GroupBoxPenugasan.Size = New Size(1025, 130)
         GroupBoxPenugasan.TabIndex = 0
         GroupBoxPenugasan.TabStop = False
-        GroupBoxPenugasan.Text = "Input Penugasan Mata Kuliah & Dosen Pengampu"
+        GroupBoxPenugasan.Text = "Input Penugasan Mata Kuliah dan Dosen Pengampu"
 
         LabelMatkul.AutoSize = True
         LabelMatkul.Location = New Point(20, 32)
@@ -257,8 +259,16 @@ Partial Class DetailKelas
         ComboBoxMatkul.Location = New Point(150, 28)
         ComboBoxMatkul.Margin = New Padding(4)
         ComboBoxMatkul.Name = "ComboBoxMatkul"
-        ComboBoxMatkul.Size = New Size(320, 28)
+        ComboBoxMatkul.Size = New Size(225, 28)
         ComboBoxMatkul.TabIndex = 1
+
+        ButtonTambahMatkul.Location = New Point(381, 27)
+        ButtonTambahMatkul.Margin = New Padding(4)
+        ButtonTambahMatkul.Name = "ButtonTambahMatkul"
+        ButtonTambahMatkul.Size = New Size(95, 30)
+        ButtonTambahMatkul.TabIndex = 8
+        ButtonTambahMatkul.Text = "+ Matkul"
+        ButtonTambahMatkul.UseVisualStyleBackColor = True
 
         LabelDosen.AutoSize = True
         LabelDosen.Location = New Point(500, 32)
@@ -409,6 +419,7 @@ Partial Class DetailKelas
     Friend WithEvents GroupBoxPenugasan As GroupBox
     Friend WithEvents LabelMatkul As Label
     Friend WithEvents ComboBoxMatkul As ComboBox
+    Friend WithEvents ButtonTambahMatkul As Button
     Friend WithEvents LabelDosen As Label
     Friend WithEvents ComboBoxDosen As ComboBox
     Friend WithEvents LabelPeriode As Label

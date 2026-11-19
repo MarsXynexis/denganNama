@@ -356,7 +356,7 @@ Public Class DetailKelas
             Exit Sub
         End If
 
-        Dim query As String = "INSERT INTO pengampu (id_kelas, id_matkul, id_dosen, id_periode, aktif) VALUES (@id_kelas, @id_matkul, @id_dosen, @id_periode, TRUE)"
+        Dim query As String = "INSERT INTO pengampu (id_kelas, id_matkul, id_dosen, id_periode, aktif) VALUES (@id_kelas, @id_matkul, @id_dosen, @id_periode, TRUE) ON DUPLICATE KEY UPDATE aktif = TRUE"
 
         Try
             Using conn As MySqlConnection = db.GetConnection()
@@ -407,6 +407,51 @@ Public Class DetailKelas
                 MessageBox.Show("Gagal menghapus penugasan: " & ex.Message, "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error)
             End Try
         End If
+    End Sub
+
+    Private Sub ButtonTambahMatkul_Click(sender As Object, e As EventArgs) Handles ButtonTambahMatkul.Click
+        Dim kodeMk As String = InputBox("Masukkan Kode Mata Kuliah (contoh: TIK401):", "Tambah Mata Kuliah Baru", "")
+        If String.IsNullOrWhiteSpace(kodeMk) Then Exit Sub
+
+        Dim namaMk As String = InputBox("Masukkan Nama Mata Kuliah:", "Tambah Mata Kuliah Baru", "")
+        If String.IsNullOrWhiteSpace(namaMk) Then Exit Sub
+
+        Dim sksInput As String = InputBox("Masukkan Bobot SKS (1 - 6):", "Tambah Mata Kuliah Baru", "3")
+        If String.IsNullOrWhiteSpace(sksInput) Then Exit Sub
+
+        Dim jumlahSks As Integer = 3
+        If Not Integer.TryParse(sksInput.Trim(), jumlahSks) OrElse jumlahSks < 1 OrElse jumlahSks > 6 Then
+            MessageBox.Show("Bobot SKS harus berupa angka antara 1 sampai 6.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Exit Sub
+        End If
+
+        Dim query As String = "INSERT INTO matkul (kode_matkul, nama_matkul, sks, aktif) VALUES (@kode, @nama, @sks, TRUE) ON DUPLICATE KEY UPDATE nama_matkul = VALUES(nama_matkul), sks = VALUES(sks), aktif = TRUE"
+
+        Try
+            Using conn As MySqlConnection = db.GetConnection()
+                If conn Is Nothing Then Exit Sub
+
+                Using cmd As New MySqlCommand(query, conn)
+                    cmd.Parameters.AddWithValue("@kode", kodeMk.Trim().ToUpper())
+                    cmd.Parameters.AddWithValue("@nama", namaMk.Trim())
+                    cmd.Parameters.AddWithValue("@sks", jumlahSks)
+                    cmd.ExecuteNonQuery()
+                End Using
+            End Using
+
+            MuatPilihanDropdown()
+
+            For i As Integer = 0 To ComboBoxMatkul.Items.Count - 1
+                If ComboBoxMatkul.Items(i).ToString().Contains(kodeMk.Trim().ToUpper()) Then
+                    ComboBoxMatkul.SelectedIndex = i
+                    Exit For
+                End If
+            Next
+
+            MessageBox.Show("Mata kuliah " & namaMk.Trim() & " berhasil disimpan.", "Informasi", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        Catch ex As Exception
+            MessageBox.Show("Gagal menyimpan mata kuliah: " & ex.Message, "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
     End Sub
 
 End Class

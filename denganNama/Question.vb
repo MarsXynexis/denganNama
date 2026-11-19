@@ -241,7 +241,7 @@ Public Class Question
         If belumDijawab > 0 Then
             MessageBox.Show(
                 "Masih terdapat " & belumDijawab.ToString() & " butir pertanyaan yang belum diisi." & vbCrLf &
-                "Seluruh 27 butir instrumen kuesioner wajib diisi sebelum dikirimkan.",
+                "Seluruh " & daftarPertanyaanUI.Count.ToString() & " butir instrumen kuesioner wajib diisi sebelum dikirimkan.",
                 "Peringatan Kelengkapan",
                 MessageBoxButtons.OK,
                 MessageBoxIcon.Warning
@@ -311,6 +311,17 @@ Public Class Question
 
     Private Sub ExitToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles ExitToolStripMenuItem.Click
         Application.Exit()
+    End Sub
+
+    Private Sub PanduanToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles PanduanToolStripMenuItem.Click
+        MessageBox.Show("Isi seluruh butir pertanyaan pada keempat tab kompetensi (Pedagogik, Pengetahuan, Kepribadian, dan Sosial), kemudian klik tombol Submit.",
+                        "Panduan Pengisian Kuesioner", MessageBoxButtons.OK, MessageBoxIcon.Information)
+    End Sub
+
+    Private Sub AboutToolStripMenuItem1_Click(sender As Object, e As EventArgs) Handles AboutToolStripMenuItem1.Click
+        MessageBox.Show("Sistem Evaluasi Dosen Oleh Mahasiswa (EDOM)" & vbCrLf &
+                        "Seluruh jawaban mahasiswa disimpan secara anonim.",
+                        "Tentang Aplikasi", MessageBoxButtons.OK, MessageBoxIcon.Information)
     End Sub
 
 End Class
